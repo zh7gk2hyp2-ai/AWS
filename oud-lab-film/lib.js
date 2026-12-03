@@ -243,3 +243,4 @@ function screenBox(M, x0, y0, x1, y1) {   // world rect → screen bbox
 // ---------------------------------------------------------------- text registry for readcheck (window.TEXTS)
 let TX = [];
 function reg(id, text, g, x0, y0, x1, y1) { const M = g.getTransform(), b = screenBox(M, x0, y0, x1, y1); TX.push({ id, text, x0: b[0], y0: b[1], x1: b[2], y1: b[3] }); }
+function env(t, a, b, fi = .3, fo = .3) { return Math.min(seg(t, a, a + fi), 1 - seg(t, b - fo, b)); }
