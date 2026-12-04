@@ -31,3 +31,6 @@ reactive/out_*.mp4
 reactive/reactive_*.mp4
 reactive/frames.json
 reactive/stills/
+photo-film/out/
+photo-film/stills/
+photo-film/frames.json
