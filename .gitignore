@@ -26,3 +26,8 @@ oud-film-smoke/out/
 oud-film-smoke/stills/
 oud-film-geo/out/
 oud-film-geo/stills/
+reactive/out/
+reactive/out_*.mp4
+reactive/reactive_*.mp4
+reactive/frames.json
+reactive/stills/
