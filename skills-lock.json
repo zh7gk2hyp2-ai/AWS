@@ -56,6 +56,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "adopt": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "4a78b858c3de729a746bd0b11c8928713aa117ffcab403d43614c38bd79377bf",
+      "skillPath": ".claude/skills/adopt/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "ads": {
       "computedHash": "28e096d8e4d735518329646642f60be51c56aed2178950f128c275fa10d2e8d1",
       "skillPath": "skills/ads/SKILL.md",
@@ -147,6 +154,34 @@
       "source": "microsoft/skills",
       "sourceType": "github"
     },
+    "architecture-decision": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "880595cbc9263bbff994acd4e4e769ed61f0a4d376dd78d63625f0f58c6667ea",
+      "skillPath": ".claude/skills/architecture-decision/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "architecture-review": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "d7ac2a2b2b482da49542ca19a1a8f27c834124abd1ffd28b1333359db4ab6cff",
+      "skillPath": ".claude/skills/architecture-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "art-bible": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "c4305c59c124e896fb13e28bb31625781b8317940108d02469a0b71271770411",
+      "skillPath": ".claude/skills/art-bible/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "ask-matt": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "516f7650d0077f3f473aa21f3cdda6d7525c06c1163dfd7ce152405a8bac52e5",
+      "skillPath": "skills/engineering/ask-matt/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "ask-questions-if-underspecified": {
       "computedHash": "c9e7e43fe8f20c0765ec0479d30cdbad544a00556647ebe7e452a92b0a1c1390",
       "skillPath": "plugins/ask-questions-if-underspecified/skills/ask-questions-if-underspecified/SKILL.md",
@@ -163,6 +198,20 @@
       "computedHash": "5d43570aa63986051db84919b6b0dfcb8e5d51b7464021f337ef3b00e1acea4d",
       "skillPath": "skills/.curated/aspnet-core/SKILL.md",
       "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "asset-audit": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "0158fcd0c2fe89de61189ad4d0f4d099b0d235577c44a27c1f6c881eff990a70",
+      "skillPath": ".claude/skills/asset-audit/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "asset-spec": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "705e5ee04e56d69308cce69bd37b0e34247edd7e6d249a21653cad536434cec5",
+      "skillPath": ".claude/skills/asset-spec/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "atheris": {
@@ -237,6 +286,13 @@
       "source": "microsoft/skills",
       "sourceType": "github"
     },
+    "balance-check": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "4884754f2f7acec3b36be2d4853d5e8afa750a0b5bbdcc173d385a07c5000b1b",
+      "skillPath": ".claude/skills/balance-check/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "banana": {
       "computedHash": "abef8da524604f511bedee4dbecdbd6752c5a8cefb09a9cc17d6fdafe487f42f",
       "skillPath": "skills/banana/SKILL.md",
@@ -259,6 +315,20 @@
       "computedHash": "4c43315124124847eda7ecb53727a64200cf1976259bc0f021042990de62fd1e",
       "skillPath": "skills/blog-writing-guide/SKILL.md",
       "source": "getsentry/skills",
+      "sourceType": "github"
+    },
+    "brainstorm": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "02bcf9296fc2528565ef1e0eda9a8f554a3c1803bf5f915a39146ecaf7c70d07",
+      "skillPath": ".claude/skills/brainstorm/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "brand": {
@@ -284,6 +354,20 @@
       "computedHash": "b700a0139f568dc8bdc4c1e2ca74cb2d5833173f1a756cd48950d7e49a108841",
       "skillPath": "starters/shared/.agents/skills/browser-canvas-validation/SKILL.md",
       "source": "github/replica",
+      "sourceType": "github"
+    },
+    "bug-report": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "63fb8301c1a06444569c381959f2b1630c6593b6e137f526cedbd91e9fff530b",
+      "skillPath": ".claude/skills/bug-report/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "bug-triage": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "43f2c50482c84484659293f0f33f8240bf609e0151ead621ca46d761843d53f8",
+      "skillPath": ".claude/skills/bug-triage/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "build-models": {
@@ -328,6 +412,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "changelog": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "9a90982a8784a18d09f999304c421ae849c0637089a52a8db5c997c56ed05377",
+      "skillPath": ".claude/skills/changelog/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "character-design": {
       "computedHash": "11e2a7a6d3323739114cb7c3cdcf451944939af3e8901626cdfae19694d9aca5",
       "skillPath": "skills/character-design/SKILL.md",
@@ -338,6 +429,13 @@
       "computedHash": "5135c59cb882574a624aeb1ccd2ae310a43a126110788fc5b2dd22bad2f41ae0",
       "skillPath": "skills/.curated/chatgpt-apps/SKILL.md",
       "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "chief-of-staff": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "a429ec90dfd59d2fc00d1d6ebae34a315068856b5b4b64a9e2f6a1c9c86e7e0f",
+      "skillPath": "skills/in-progress/chief-of-staff/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "churn-prevention": {
@@ -356,6 +454,13 @@
       "computedHash": "8c978b09d8924b914c1d1af2bc9142d5bb5b7de425498b729e653490489bd99d",
       "skillPath": "skills/claude-api/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "claude-handoff": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
+      "skillPath": "skills/in-progress/claude-handoff/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "claude-in-chrome-troubleshooting": {
@@ -413,16 +518,23 @@
       "sourceType": "github"
     },
     "code-review": {
-      "commit": "f5445ee3d4a3e37d367cdc40f6617b71129f5ff1",
-      "computedHash": "8a8d26629e0fd0ebb0cdbe40e457cecb7826acad713932f1778c05fb0c6da4e6",
-      "skillPath": ".github/skills/code-review/SKILL.md",
-      "source": "github/replica",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "20fb67790b09cfdbe933dc283e915b8acbc9077c1f2d77839cac3eb2c84545cd",
+      "skillPath": ".claude/skills/code-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "code-simplifier": {
       "computedHash": "5d7c3f26d04fda382c378cbf1447037ef53a3ef929dd4e09d72005861d8e6a59",
       "skillPath": "skills/code-simplifier/SKILL.md",
       "source": "getsentry/skills",
+      "sourceType": "github"
+    },
+    "codebase-design": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "codeql": {
@@ -486,6 +598,13 @@
       "source": "ComposioHQ/skills",
       "sourceType": "github"
     },
+    "consistency-check": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "05038736ea5a80cd5fa45192bf4bb62c927332b461daf33cec8ec24f443b73d1",
+      "skillPath": ".claude/skills/consistency-check/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "constant-time-analysis": {
       "computedHash": "9b1be14e950c98ba896adfae9085d1aaec0945ec9a867733865a70a8ddfc60a6",
       "skillPath": "plugins/constant-time-analysis/skills/constant-time-analysis/SKILL.md",
@@ -496,6 +615,13 @@
       "computedHash": "87e6f921462e282475efab7aeab9cf4cb17d7fbd7b97d9d526814c8ff3be7918",
       "skillPath": "plugins/testing-handbook-skills/skills/constant-time-testing/SKILL.md",
       "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "content-audit": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "545d5653a2794d2ab3a08dd4045cbf30c6bb1653df65b3e50edc1970bbb1155a",
+      "skillPath": ".claude/skills/content-audit/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "content-strategy": {
@@ -546,10 +672,31 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "create-architecture": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "c55e68ba28aee4c0f47d85533d2d732238073acd7c9d78d803ddecd71abd08a1",
+      "skillPath": ".claude/skills/create-architecture/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "create-branch": {
       "computedHash": "f09a7d1ff47304d306622fe661f69748d8e3cd26be95644080127d7dd4891506",
       "skillPath": "skills/create-branch/SKILL.md",
       "source": "getsentry/skills",
+      "sourceType": "github"
+    },
+    "create-control-manifest": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "897c719cd58d8ac38b90e60770007c83aae5e6bfb96ae61ead15c2ecd746d178",
+      "skillPath": ".claude/skills/create-control-manifest/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "create-epics": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "7c5c36c7b83b126e614328544c90cd0bb16275863cca6a89444a8b2ee89ed86b",
+      "skillPath": ".claude/skills/create-epics/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "create-prototype": {
@@ -557,6 +704,13 @@
       "computedHash": "a289afbb05bb197d244bf62c48a172c3a91a26a2eb15138537e1861846aedb3b",
       "skillPath": "starters/shared/.agents/skills/create-prototype/SKILL.md",
       "source": "github/replica",
+      "sourceType": "github"
+    },
+    "create-stories": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "0deaf543e6a08fb25ce15ebc87cfca6f751f89a4c18ff0d13c75103b99dd34d1",
+      "skillPath": ".claude/skills/create-stories/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "create-voltagent": {
@@ -583,6 +737,20 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "cut": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "87604238730519e056747b8960bbd20165453c3c59f21d654bd8d7f2db318e32",
+      "skillPath": ".claude/skills/cut/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "day-one-patch": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "a7d7d646138d82750ddbeb143941c941bce4438305a97deccbac71f71e478809",
+      "skillPath": ".claude/skills/day-one-patch/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "debug-buttercup": {
       "computedHash": "16b5a29e6b67419b826e3b4fa5bb072f0aa6df16ebd43d38705260ad8b70cd56",
       "skillPath": "plugins/debug-buttercup/skills/debug-buttercup/SKILL.md",
@@ -601,14 +769,23 @@
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
+    "design-review": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "9bc3c175859f71f86718e8ee9c7a77a7292aa4bedc79f5fa4b62e6299e71ae31",
+      "skillPath": ".claude/skills/design-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "design-system": {
-      "computedHash": "c30f4f976ec8caed7dd0074c7012b5f5e36cfd2c0a576fb04e7c10802305b86a",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "e698a700e3dc2c46996347797eeed224af266a209f1d3b00a08955ac3769291f",
       "skillPath": ".claude/skills/design-system/SKILL.md",
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "design-taste-frontend": {
-      "computedHash": "44f5bbbf437a1d5d08f2540a3db55c2e930395cbdc029276819e942dc158217b",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
       "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
@@ -625,6 +802,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "dev-story": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "4a605fa621c72f911bf5c41f88ba7d5fece7387ad3a270ada2f4571d100c1e65",
+      "skillPath": ".claude/skills/dev-story/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "devcontainer-setup": {
       "computedHash": "fd905c2f2a66098a68f3ba288acf65a55c58bc03a3f3be845986035933c27764",
       "skillPath": "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
@@ -636,6 +820,20 @@
       "computedHash": "fb9a23761ebfd08beb88224b1f6a82dd7179e90e6443ba48f5728bf31d0df7b6",
       "skillPath": "starters/shared/.agents/skills/developer-handoff/SKILL.md",
       "source": "github/replica",
+      "sourceType": "github"
+    },
+    "diagnosing-bugs": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "diagnosing-superpowers": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",
+      "skillPath": "skills/diagnosing-superpowers/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "diagramming-code": {
@@ -662,6 +860,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "dispatching-parallel-agents": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
+      "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "django-access-review": {
       "computedHash": "973d9498afe38a2588d90228bb10d84e2b2b6749e43900eef905dad859806424",
       "skillPath": "skills/django-access-review/SKILL.md",
@@ -684,6 +889,13 @@
       "computedHash": "3f73e8dc6d1beae9cce06a6172a51d797ef883744bf3a710a2db1ac0773706e7",
       "skillPath": "skills/docx/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "durable-objects": {
@@ -726,6 +938,20 @@
       "computedHash": "2e674a3f8128d0f9a0efee7a8cc01534cbb4b2cc9a120f8c9f3237482f7c2586",
       "skillPath": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
       "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "estimate": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "ff8b56ea420b87a9f56591ce3ed6406f2adaff79506adce040ce16b771ee22a6",
+      "skillPath": ".claude/skills/estimate/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "executing-plans": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "expo-api-routes": {
@@ -885,6 +1111,13 @@
       "source": "vercel-labs/skills",
       "sourceType": "github"
     },
+    "finishing-a-development-branch": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
+      "skillPath": "skills/finishing-a-development-branch/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "firebase-apk-scanner": {
       "computedHash": "76b6c67de2cb5f78b6fa9894e8b1dcacc7460b0ae28ee536416820016837811f",
       "skillPath": "plugins/firebase-apk-scanner/skills/firebase-apk-scanner/SKILL.md",
@@ -937,6 +1170,13 @@
       "computedHash": "137a247e43850037d57680b5a075090ff0a8440f9b7b3aaded21a0fc2834076e",
       "skillPath": "plugins/testing-handbook-skills/skills/fuzzing-obstacles/SKILL.md",
       "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "gate-check": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "d5a81d0fbbcc1a7281ccebc3c3bb7395f1adf9f02d6c10a99efe6ada3f178f29",
+      "skillPath": ".claude/skills/gate-check/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "generic-language-killer": {
@@ -999,6 +1239,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "git-guardrails-claude-code": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
+      "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "github": {
       "computedHash": "0e007f72b92750821182fb3ba181e1934a1af5bced5ee9ed700cc9286844ee18",
       "skillPath": "skills/github/SKILL.md",
@@ -1029,10 +1276,38 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "grill-me": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "2ec305e94fd9cc7fb73af2d068c70ab9afe7f9a90d5a0dfb982b00a8f8f350a3",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "guidelines-advisor": {
       "computedHash": "1cf6977ab4093541ed76ca84181bb05b5df1724e895d1a3086ef065a25e97c67",
       "skillPath": "plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md",
       "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "handoff": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "harness-writing": {
@@ -1053,6 +1328,13 @@
       "source": "realkimbarrett/advertising-skills",
       "sourceType": "github"
     },
+    "help": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "0b646abc2c278690bcc1662116b225edcfd3c6dda3af26f358463d636fb97f4e",
+      "skillPath": ".claude/skills/help/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "hf-cli": {
       "computedHash": "75eea59dee790097c97b0aac906654cf0a3297e6689b83001fdb5f8be0242352",
       "skillPath": "skills/hf-cli/SKILL.md",
@@ -1063,6 +1345,13 @@
       "computedHash": "d5f1d07d14b1e72454e49c4de69adc65022f4eda0126e1902b84a2e0c3fec47b",
       "skillPath": "skills/soft-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "hotfix": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "784c7b6ad3295e0a91614cc497d58b7e1e34487c370979ba51a4a4cf66b5274b",
+      "skillPath": ".claude/skills/hotfix/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "huggingface-best": {
@@ -1143,6 +1432,13 @@
       "source": "huggingface/skills",
       "sourceType": "github"
     },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "commit": "ea2acd0ebbb2502b5de4f08c77934d29c8472299",
       "computedHash": "b157af4b33f22b845d38c3753942b782d8436e7991e7d91359e3a04061ad0905",
@@ -1200,6 +1496,27 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
+    "implement": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "317f803d6c930c75f90f332c17fa841f6484b1b4e7b533c3a18bb04e4ce488bc",
+      "skillPath": "skills/engineering/implement/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "implement-spec": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e7c9931a6b11f437d035be6138870be99e924ff717b5c568e80b4252cf316a2e",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "improve-codebase-architecture": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "5d69191136d3a0d622ff3a4a07dfa96ec286326380946b8a5e335d5cb6f6b8bc",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "industrial-brutalist-ui": {
       "computedHash": "5a181aaf5fcacff516dbc4773eca28d8cca472733b2b22687c9bf8d10ea73365",
       "skillPath": "skills/brutalist-skill/SKILL.md",
@@ -1242,10 +1559,24 @@
       "source": "microsoft/skills",
       "sourceType": "github"
     },
+    "last30days": {
+      "commit": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+      "computedHash": "c7a8f4128398e3a6184bd43a8e383fb2fdf8e8016d69878d559a2ca32bcd0f1e",
+      "skillPath": "skills/last30days/SKILL.md",
+      "source": "mvanhorn/last30days-skill",
+      "sourceType": "github"
+    },
     "launch": {
       "computedHash": "a37b4dd31d73ebba4294919e184fcce643b9d2c5896c56554460e65e909495da",
       "skillPath": "skills/launch/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "launch-checklist": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "74cede9068068f9f14920ac95a8f5ada641feee5813fbb2425496af08a28fab3",
+      "skillPath": ".claude/skills/launch-checklist/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "lead-magnets": {
@@ -1276,6 +1607,27 @@
       "computedHash": "ef1f541752085c2c7a2f215b0ef7207b0a0f18bf6a78ed303f796a073eddb383",
       "skillPath": "skills/.curated/linear/SKILL.md",
       "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "localize": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "583b6147e94a5b094a4b73cadc45ffc09cf3e479dc18d03dfc0d679b80ad26ee",
+      "skillPath": ".claude/skills/localize/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "loop-me": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "5dac8f9919f3e1a528a4f1f00db07c81c3e6092e706376d81c697d16422ab163",
+      "skillPath": "skills/in-progress/loop-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "map-systems": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "c9420094cdebc3c976a3a59c259a113f98834ea2a3201d3baecf88b204fa1973",
+      "skillPath": ".claude/skills/map-systems/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "marketing": {
@@ -1339,6 +1691,20 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "migrate-to-shoehorn": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "a63549df6d5b5c6595029f8c504ccf31a12f01312f03db70da4b45cb10ba5ca8",
+      "skillPath": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "milestone-review": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "b5bd390f6338b087f6cd1cb84cb74109cafd20496f0a40ccde83888bc91c68ec",
+      "skillPath": ".claude/skills/milestone-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "minimalist-ui": {
       "computedHash": "6fe7616c22141da6f52a9d7d55521d08c519d7de595f154d1d6358ecb988c9be",
       "skillPath": "skills/minimalist-skill/SKILL.md",
@@ -1381,6 +1747,13 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "next-step": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "94009f1f30a607a2351e989bc9ba01b12f31417e29b7a8fea6be97243d683d94",
+      "skillPath": ".claude/skills/next-step/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "notion-knowledge-capture": {
       "computedHash": "8be4eded07a5c647daaf6577a9c3e6567a7466d90ecbc5de7a910117911bbdba",
       "skillPath": "skills/.curated/notion-knowledge-capture/SKILL.md",
@@ -1417,6 +1790,13 @@
       "source": "realkimbarrett/advertising-skills",
       "sourceType": "github"
     },
+    "onboard": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "9e852e873d3a24cd659f4e1aa22742bcf3781556751082fa0c6fa66f2083f142",
+      "skillPath": ".claude/skills/onboard/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "onboarding": {
       "computedHash": "f57cd2981291acff45b8626daf7f6ae52f00acaebb67c9d5318f88f41b1b6871",
       "skillPath": "skills/onboarding/SKILL.md",
@@ -1435,6 +1815,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "patch-notes": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "d2ec28f8fa97bea4f784a2b51a403fc7a2de2d665a484debf0b0dcfe5af2685f",
+      "skillPath": ".claude/skills/patch-notes/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "paywalls": {
       "computedHash": "1c285c448408388f9dc89b5ae6c30c31a930931828906c6dc12dffaf0f8405ae",
       "skillPath": "skills/paywalls/SKILL.md",
@@ -1447,10 +1834,31 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "perf-profile": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "fc0262b1c85af77f20264cf92f8ed27e6e5007374b5973e2c7580c8eb554d2a3",
+      "skillPath": ".claude/skills/perf-profile/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "perfect-docs": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "6221bc87297bacbee693f46d6bb081b5e385ede64017c66a6b40dddddf4ffddf",
+      "skillPath": "skills/in-progress/perfect-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "performance-diagnosis": {
       "computedHash": "d293d6e85475c1b4d8687082782c72da623b52e5098e26602c4ec4d9dc3918b0",
       "skillPath": "skills/operator-os/performance-diagnosis/SKILL.md",
       "source": "realkimbarrett/advertising-skills",
+      "sourceType": "github"
+    },
+    "playtest-report": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "7aacdfedeae8f16b9ea8e04b6b47f534ea27ce5a6a3c3eb4a492845a2c08c097",
+      "skillPath": ".claude/skills/playtest-report/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "playwright": {
@@ -1487,6 +1895,13 @@
       "computedHash": "40bc003914b84ec5b7bb2bf07aad4d06ebe84b47c93d966cdb0ad9f54f05c22e",
       "skillPath": "skills/pptx/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "pr": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
+      "skillPath": "skills/engineering/pr/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "pr-link-issue": {
@@ -1539,6 +1954,20 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "project-settings": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "38d66415560a973d058c5dfec2ef89558099cd24b95f4dfb284869121553e43d",
+      "skillPath": ".claude/skills/project-settings/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "project-stage-detect": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "2e01aa451a169d810ee76a0f36f4947f80cb3838f13db0862177339ee5d367e2",
+      "skillPath": ".claude/skills/project-stage-detect/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "prompt-images": {
       "computedHash": "7bddaca491bb837526139047e856c0837dedc359fbc9073a0ead3d1e0f2c999d",
       "skillPath": "skills/prompt-images/SKILL.md",
@@ -1557,6 +1986,13 @@
       "source": "replicate/skills",
       "sourceType": "github"
     },
+    "propagate-design-change": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "1cfec2f01286a7b8595c825f4335059d1f67c0c70bd01dae22ed7cbe08f21c64",
+      "skillPath": ".claude/skills/propagate-design-change/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "property-based-testing": {
       "computedHash": "c40fe889a224d660007a88676c1b09dcd059a30fa606cd60cfe30a0f78af049e",
       "skillPath": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
@@ -1567,6 +2003,13 @@
       "computedHash": "e576d2ca659885e9ef8ba42f0ed7e7d74487f072fb59ffb967169f3d4f2a4943",
       "skillPath": "skills/prospecting/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "6b7bb2709889804aa59ed7d69eb6db7e5df8a7956f1a82e9ad53cef5d01f40e3",
+      "skillPath": ".claude/skills/prototype/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "prototype-controls": {
@@ -1582,6 +2025,20 @@
       "source": "replicate/skills",
       "sourceType": "github"
     },
+    "qa-plan": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "7fe8f6478b07a6f6b7592fcf654d41669b03ca62ec17082117acf78e77a50506",
+      "skillPath": ".claude/skills/qa-plan/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "quick-design": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "3fcdeceef5d507db45d40615fed5d20309646bc8720e3bbb1fdf30f2113c5679",
+      "skillPath": ".claude/skills/quick-design/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "react-native-best-practices": {
       "computedHash": "53628ab5ccd04fd61ef4f6dcd5eddc424f42525380597c9df72f132c1b82fba5",
       "skillPath": "skills/react-native-best-practices/SKILL.md",
@@ -1594,6 +2051,13 @@
       "source": "callstackincubator/agent-skills",
       "sourceType": "github"
     },
+    "receiving-code-review": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
+      "skillPath": "skills/receiving-code-review/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "redesign-existing-projects": {
       "computedHash": "a462c359ad5d5d2d96d18f9c1d2abefdf08318a1ec78f7852660d51ae098be4f",
       "skillPath": "skills/redesign-skill/SKILL.md",
@@ -1604,6 +2068,20 @@
       "computedHash": "749758c9b73ee6a65ac228b7281f1a0521849b87f6f2917526ea800b6ee76aea",
       "skillPath": "skills/referrals/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "regression-suite": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "fa36561726886b637801ba61e630cb17461105873616f0fd6757dc479dc75394",
+      "skillPath": ".claude/skills/regression-suite/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "release-checklist": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "294af0c267fbb81a17377d072b453f72459b89b35d5376f4f8dd9c11bbc8c00b",
+      "skillPath": ".claude/skills/release-checklist/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "remotion-best-practices": {
@@ -1631,6 +2109,20 @@
       "source": "getsentry/skills",
       "sourceType": "github"
     },
+    "requesting-code-review": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14",
+      "skillPath": "skills/requesting-code-review/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "research": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
+      "skillPath": "skills/engineering/research/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "responsive-audit": {
       "commit": "f5445ee3d4a3e37d367cdc40f6617b71129f5ff1",
       "computedHash": "a1ed1b50192cde1c06d5397f84a863ec770ed965013f2e9dca2b43e4baa09e10",
@@ -1638,11 +2130,39 @@
       "source": "github/replica",
       "sourceType": "github"
     },
+    "retro": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "b8a9784599cae6ee8fcb214ae02ed857a1b36503ea1bc82bbe9fd8c149a87aaf",
+      "skillPath": "skills/engineering/retro/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "retrospective": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "2817f671f34db506c8b7e377fa0bca52b22fef632ea14c43b76387ad76c8927f",
+      "skillPath": ".claude/skills/retrospective/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "reverse-any-video": {
       "commit": "ea2acd0ebbb2502b5de4f08c77934d29c8472299",
       "computedHash": "221f106c2b350432e566d8469f91c914978a868becd7fffe72f312ae105d1297",
       "skillPath": "skills/reverse-any-video/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "reverse-document": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "87865e59a9fc202e2ff86255fa555079fb92c040de1603b31d8f0131ad3a5287",
+      "skillPath": ".claude/skills/reverse-document/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "review-all-gdds": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "c7859d1c138787acbab77d89f36baa3ec69b3e7e28c18f951b6ef50f5cefd7f6",
+      "skillPath": ".claude/skills/review-all-gdds/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "review-animations": {
@@ -1694,6 +2214,13 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "scaffold-exercises": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "019bbcc250992c776244aa1c818aed4015364f65bb9d1dbfd3bef9bae196b065",
+      "skillPath": "skills/misc/scaffold-exercises/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "schema": {
       "computedHash": "f7d03ca4e934949327e576356280a4101088fab076b8e0722cf2b3f6084cf8dc",
       "skillPath": "skills/schema/SKILL.md",
@@ -1704,6 +2231,13 @@
       "computedHash": "6168f83910a196d9fbc4ab1826b45ebcc45b2ae667917865bd293f899e14bf0f",
       "skillPath": "skills/copy-chief/schwartz-awareness-mapper/SKILL.md",
       "source": "realkimbarrett/advertising-skills",
+      "sourceType": "github"
+    },
+    "scope-check": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "0eeeffabb6ddee4c233901860c6b2e5cf6f153b0b060982f2da5b30f4ac2fbe5",
+      "skillPath": ".claude/skills/scope-check/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "screenshot": {
@@ -1734,6 +2268,13 @@
       "computedHash": "88340db3e93193b77ca80efc9bc837f2efd71c5fa8fedc665095f5a0aca4d6ae",
       "skillPath": "plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
       "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "9b2281445a76dcbdf5fd33c3e5212cba4a5f1fe50bf8e8dbefad2f710b8b793d",
+      "skillPath": ".claude/skills/security-audit/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "security-best-practices": {
@@ -1784,10 +2325,235 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "seo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "04e62025bbdbb2c6c3b78180e5a1f218c13a5c01debc57d99db80c48b5e308ed",
+      "skillPath": "skills/seo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-agentic": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "4dc780a9200401d00c273af7189b763d4d86a823c93925b8d20a42f098577a23",
+      "skillPath": "skills/seo-agentic/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
     "seo-audit": {
-      "computedHash": "b81c7e311eca5c1cfde0f765a4864da5ebf14fcecc5a86ebb4f28a9cd24a9931",
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "afa2561fe5e0326c379e25e77e556675cfb6a4b112f5183a7745b1f294aa0c31",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "source": "coreyhaines31/marketingskills",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-backlinks": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "31dc8e9c7b7f19ab00716f414b7e94d11980fdb2405437a410d72ccf8bff83fb",
+      "skillPath": "skills/seo-backlinks/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-bing": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "11d8f6add13121d8dbc850b94167810a4962d4d123036da3d677fb9b942b25a8",
+      "skillPath": "skills/seo-bing/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-cluster": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ddf36a8aa92f3ca9a8123882d542fc0ee50e50bc5abb129707f4b1781305f243",
+      "skillPath": "skills/seo-cluster/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-competitor-pages": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "bdfa5bfeea703eaadb45f2d11f1807ad8479bde936b6121ae77be6619f589327",
+      "skillPath": "skills/seo-competitor-pages/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-content": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6195c66194189ffaf0b996fe9bb71fdfd1ef9cbd5df158540e34dc442ed63cb4",
+      "skillPath": "skills/seo-content/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-content-brief": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "05044d28ba409e89cd6c864c3a32787616aecaf6e5456a1ad53ffe37160755cc",
+      "skillPath": "skills/seo-content-brief/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-dataforseo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "e14b3706e91685e53476b2bd30b268c0387f384988212cd3af839861339168de",
+      "skillPath": "skills/seo-dataforseo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-drift": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6b2977862a051fe19ae8ff4874cf48c4ee64b5060d971e434b58243869ec95bd",
+      "skillPath": "skills/seo-drift/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-ecommerce": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "b7494bf073d7918db99da5b7e3104fe060f492b3841f16e9d002c57eb2d35d47",
+      "skillPath": "skills/seo-ecommerce/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-flow": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ceb4d1e9673c724f6916209392cf55d6ba9202845a9c285934ef92f3ed68fdcb",
+      "skillPath": "skills/seo-flow/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-geo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "7555e558fcae234501c07ab81f2f1625c76be24e48037ca1753c9bf7357ca43e",
+      "skillPath": "skills/seo-geo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-google": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "9f73820d7595d97d1aa8bc129529265701512acefad6b7af16ac0968f83bee7b",
+      "skillPath": "skills/seo-google/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-hreflang": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "558922647b125af62b778046a860fb1fc561846dd20a01858a84ab598fbc3c1c",
+      "skillPath": "skills/seo-hreflang/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-image-gen": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ef8d426218d6088b7033ef0e9a5c539512979c7a6f365cc7dcaee4f7db3cc93f",
+      "skillPath": "skills/seo-image-gen/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-images": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "d3d770a60d12b302f7e4de490655d4a1cfea0f9a90f0bb50f5971b19e7102405",
+      "skillPath": "skills/seo-images/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-local": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6efc3f065497dd7626db653a9ef0129456a5f0208ce4316ccb6da618cb0821f2",
+      "skillPath": "skills/seo-local/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-maps": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "d24638dfd747aef44a2eb29bc20fca30a105c491d70023e2595c8edb5cea0bdd",
+      "skillPath": "skills/seo-maps/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-page": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "0c6940e0357ee9282eaea53b8b75f45749a300fb2615b4fb9416fdd70cf46304",
+      "skillPath": "skills/seo-page/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-plan": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "60b8aecd131c665280e5317418c5cbbf8395abb8952046d2d97c0011a2e9cfb8",
+      "skillPath": "skills/seo-plan/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-posthog": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "021112c5e26285d76ea051c1457372baa4b26f39475185acb86c5c69cb216d98",
+      "skillPath": "skills/seo-posthog/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-programmatic": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "f16a39f10da7d8de7465134d32d93314cf4dfea62e076ab7a8d2b59f5d23d53b",
+      "skillPath": "skills/seo-programmatic/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-schema": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "fd84babf5c7c9b62c7b4042b41174de27eb2ca4e088063688b5eb9d545477063",
+      "skillPath": "skills/seo-schema/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-shopify": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "1dcd9f74ee98690149d9f484e37da457fc3765e14f9861c8807001962449e749",
+      "skillPath": "skills/seo-shopify/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-sitemap": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "b4f8b5ff79a5e4921842b7c99638b541604977d283f5e3266a1bba930ce7426f",
+      "skillPath": "skills/seo-sitemap/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-sxo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ff9c1bbe69191c8b4b97018d6c800fd97ad57e9470621d84ef29537b9fe58462",
+      "skillPath": "skills/seo-sxo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-technical": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6f45e40bff3179ba8a43da3016f59e9b096e0fb4befbf8c503847612a928de61",
+      "skillPath": "skills/seo-technical/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "settings": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "a49cf49607342eebc712c135e0498f72836019a11bf166010ad5d57800549343",
+      "skillPath": ".claude/skills/settings/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "setup-engine": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "795923db540412098aaca50f9e892589831bde8bbfbbe1b29e70954222e96184",
+      "skillPath": ".claude/skills/setup-engine/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "setup-matt-pocock-skills": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "753a3b872e236163943fee66ca797cd74cd98539904da1db5e544c8c25a57f07",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "setup-pre-commit": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "98523a8db5977c41a095834df8697123bb845ff6ddbb9500733b161f11441a37",
+      "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "setup-skills": {
@@ -1795,6 +2561,13 @@
       "computedHash": "2e18fe42b03f3ca1ddd44a1dff5d7162413439d9f71e7f37c56b5bbd91404fa7",
       "skillPath": "starters/shared/.agents/skills/setup-skills/SKILL.md",
       "source": "github/replica",
+      "sourceType": "github"
+    },
+    "setup-ts-deep-modules": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "db1f7951906bd93cef6fc2ce27158c8091f479fdd85ce306173c3e91f926b352",
+      "skillPath": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "sharp-edges": {
@@ -1821,6 +2594,13 @@
       "source": "microsoft/skills",
       "sourceType": "github"
     },
+    "skill-improve": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "c5ae54809249a8d9dabcd88a5d1e0926fd93f31f9cd05f003e2f85a10e11c92c",
+      "skillPath": ".claude/skills/skill-improve/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "skill-improver": {
       "computedHash": "14675c81832ae3aeea57ba2bc9a82aa0140e0a1e92825fd9e196e1fd39fdd562",
       "skillPath": "plugins/skill-improver/skills/skill-improver/SKILL.md",
@@ -1837,6 +2617,13 @@
       "computedHash": "94f681897a36cedcd66a8953ac454387f355ac9272543de81212b6ea56febf2a",
       "skillPath": "skills/skill-scanner/SKILL.md",
       "source": "getsentry/skills",
+      "sourceType": "github"
+    },
+    "skill-test": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "afb5c2ad119cd451682b3c43e5b8b50b32bd7c36d3fb5e0bdd07ba1140f9025b",
+      "skillPath": ".claude/skills/skill-test/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "skill-writer": {
@@ -1864,16 +2651,37 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "smoke-check": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "af1b46ebff1260247c9df8c9afc8261350af34f3e70112b7a4f3b5c345a77cd3",
+      "skillPath": ".claude/skills/smoke-check/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "sms": {
       "computedHash": "e9118583b7a9e51eb8f7c00ef03b1394e35da22cc4b12e628e20832bc5cb4da6",
       "skillPath": "skills/sms/SKILL.md",
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "soak-test": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "95f0190d2ca42369bf18721ddbdb2dd54233d1dc95b884ca7399d7f8bc373c94",
+      "skillPath": ".claude/skills/soak-test/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "social": {
       "computedHash": "a901ca359a07dc7efb71d815049bde67d4dc35ea48821fc308a98d312e31639c",
       "skillPath": "skills/social/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "software-factory": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "2b1ea5b8cd7d5c122f1503c71326a231791908d4f0aa107f1cec57bb6255e118",
+      "skillPath": "skills/in-progress/software-factory/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "solana-vulnerability-scanner": {
@@ -1894,6 +2702,20 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "sprint-plan": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "d5c5cd0f7ab985d4a5a2a4b35c44754b810de7eed91cb56a768915767f49b99f",
+      "skillPath": ".claude/skills/sprint-plan/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "sprint-status": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "429149aaaba591645cda373768c8af09eb81661fead5d88aa69898b8b0d72633",
+      "skillPath": ".claude/skills/sprint-status/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "sred-project-organizer": {
       "computedHash": "0df3b4c739d9310ac84f1abef3ead7b7f65b293a740cd9de35f1eb6922c97e72",
       "skillPath": "skills/sred-project-organizer/SKILL.md",
@@ -1906,10 +2728,31 @@
       "source": "getsentry/skills",
       "sourceType": "github"
     },
+    "start": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "71d5c70b24bd8d8e6bd2874cfd0565d16fffcb48f03adc2ff79c0588fb7231a0",
+      "skillPath": ".claude/skills/start/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "stitch-design-taste": {
       "computedHash": "b0fed0044377622a841738e7742bc99d5afbae288e9e0c0021707cc401bb63b1",
       "skillPath": "skills/stitch-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "story-done": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "3a56a04e54f440db43c5c380cfdbfac90579dad6fbffb9804194bea11fbb0bfa",
+      "skillPath": ".claude/skills/story-done/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "story-readiness": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "ec24e953e55f81b76093deddd3433b69cc32f48d2ec00e8ae9186a1b2001cfd9",
+      "skillPath": ".claude/skills/story-readiness/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "storytelling": {
@@ -1931,6 +2774,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "subagent-driven-development": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e",
+      "skillPath": "skills/subagent-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "substrate-vulnerability-scanner": {
       "computedHash": "c05fe1efd78c7a7f3f0234bd1d4d09746ab1732c8d54215c3fafc895e606d536",
       "skillPath": "plugins/building-secure-contracts/skills/substrate-vulnerability-scanner/SKILL.md",
@@ -1949,6 +2799,132 @@
       "source": "trailofbits/skills",
       "sourceType": "github"
     },
+    "systematic-debugging": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "teach": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e890d5ada762a45cace2d5027809195e20c9df8f8e64db86835d1b913706478b",
+      "skillPath": "skills/productivity/teach/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "team-audio": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "a06a4f0ef1f823916f4805c0d17b6c3e3492f7ebd0b82efb8c261570577d5ef2",
+      "skillPath": ".claude/skills/team-audio/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-combat": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "55d0638ecd6e24177cf3fb6baaadb3a1bf8a3111067e16a3ec6088e20f594a5d",
+      "skillPath": ".claude/skills/team-combat/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-level": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "6f2e7a8e220b5b9411eb5c5f670a5138007dcf1f46ddf295703def51ac0db159",
+      "skillPath": ".claude/skills/team-level/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-live-ops": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "748f624e9e7ca2c21ad689876dfe565871b8b230b4f0d49ab77864c22816a28c",
+      "skillPath": ".claude/skills/team-live-ops/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-narrative": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "1f840a0591b422493ef0d94eb4e3bc3d4fa6afa400cbb62a8eeff8409165b641",
+      "skillPath": ".claude/skills/team-narrative/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-polish": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "f0d58d4e177a3fd7ba08c40e483916c9a003fe61dfeb2baf69144445dc17eec4",
+      "skillPath": ".claude/skills/team-polish/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-qa": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "69db5e9e940412d44c55f706be6ecbe189bfb5e05dad445ddee7ecfb797c74a9",
+      "skillPath": ".claude/skills/team-qa/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-release": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "ff81969e4ee38d4ed0b98707ec88041f9c14f8b79ebe08ecb2a83aed2b3e6d30",
+      "skillPath": ".claude/skills/team-release/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "team-ui": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "cb4d54afc5c6c4a88e9c9f7f1dfba1930a42361f32da806b87e5ec8c863b36f7",
+      "skillPath": ".claude/skills/team-ui/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "tech-debt": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "3aca6a575d3d1f7713952a9774c4f3e15ff5ed6bde044373a7ff8bdcd8d68075",
+      "skillPath": ".claude/skills/tech-debt/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-evidence-review": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "598de176b7b13454737a30868e5cef5b455e095c93c5a08b871ed940550f813a",
+      "skillPath": ".claude/skills/test-evidence-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "test-flakiness": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "17db300c83ca5f5fab363d7fb99793a653f7ea4371f7f88e2ad8329280e6a001",
+      "skillPath": ".claude/skills/test-flakiness/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "test-helpers": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "1a8554d113a2992b4b6b8a84a9de073748896eaf0daa12de0b45967185395104",
+      "skillPath": ".claude/skills/test-helpers/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "test-setup": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "b45db955a70d9653d6854005900c4feab95ae78ef35e51d6d421359846a70153",
+      "skillPath": ".claude/skills/test-setup/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "testing-handbook-generator": {
       "computedHash": "501e706973eae56352dc7a198aea36b97ca34770ccd1901df01abaa217245eca",
       "skillPath": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md",
@@ -1959,6 +2935,27 @@
       "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
       "skillPath": "skills/theme-factory/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "to-questionnaire": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13",
+      "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "to-spec": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
+      "skillPath": "skills/engineering/to-spec/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "to-tickets": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "token-integration-analyzer": {
@@ -2009,6 +3006,13 @@
       "source": "huggingface/skills",
       "sourceType": "github"
     },
+    "triage": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
+      "skillPath": "skills/engineering/triage/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "triage-frontend-issues": {
       "computedHash": "16fd50a0f71d362505c230cd25020bda9cd8549062c3511a9420d7201154de57",
       "skillPath": "skills/triage-frontend-issues/SKILL.md",
@@ -2055,6 +3059,34 @@
       "computedHash": "7ff47e51eaacf00d592865f4fa196487dd5120483ef97b8ab2647d1968aa132d",
       "skillPath": "plugins/expo/skills/use-dom/SKILL.md",
       "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "using-git-worktrees": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
+      "skillPath": "skills/using-git-worktrees/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "using-superpowers": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5",
+      "skillPath": "skills/using-superpowers/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "ux-design": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "a7aa0ced015b9c686620aef2f56ac51b61be5b5a7b85d242f1d55eaf178756c7",
+      "skillPath": ".claude/skills/ux-design/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
+    "ux-review": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "856f4f74aee24856375c9333fa831c9474ce5a2db18fd0bd4b0592bdf74ecb7f",
+      "skillPath": ".claude/skills/ux-review/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
       "sourceType": "github"
     },
     "validate-skills": {
@@ -2195,6 +3227,20 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "verification-before-completion": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "vertical-slice": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "92d675470d4320bcb7af01ebb399458a29a810dcbd036043b6c6344f85ae8995",
+      "skillPath": ".claude/skills/vertical-slice/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "video": {
       "computedHash": "5e23a7cb97ea3bb1ca9a137b7a9469518e192ed19460c93803f1988688238e8c",
       "skillPath": "skills/video/SKILL.md",
@@ -2218,6 +3264,20 @@
       "computedHash": "fcabea7c51d326e37f432429e156a981bbe08ae94bb275880f668f2216714625",
       "skillPath": "skills/voltagent-docs-bundle/SKILL.md",
       "source": "VoltAgent/skills",
+      "sourceType": "github"
+    },
+    "wait-what": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
+      "skillPath": "skills/productivity/wait-what/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "wayfinder": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "1759f6f809537f973152b04fef4f4391fae0cf488051426af68c247e1a7f3e11",
+      "skillPath": "skills/engineering/wayfinder/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "web-artifacts-builder": {
@@ -2244,6 +3304,13 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "wizard": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "08ebb4c1058bfc03cf75cce43c11291868d73c2b2371eaebed219d8ce45acd57",
+      "skillPath": "skills/engineering/wizard/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "workers-best-practices": {
       "computedHash": "1b3d7c9775b20a8437c4a886f613984c8f2fc9b1caa6ad3facc218c085658f60",
       "skillPath": "skills/workers-best-practices/SKILL.md",
@@ -2256,11 +3323,60 @@
       "source": "cloudflare/skills",
       "sourceType": "github"
     },
+    "write-changelog": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "computedHash": "14da4187f312b66b6f2fe0eea41ddad37a02aed643e9322e956f8f71aa377ad6",
+      "skillPath": ".claude/skills/write-changelog/SKILL.md",
+      "source": "Donchitos/Claude-Code-Game-Studios",
+      "sourceType": "github"
+    },
     "write-tests": {
       "commit": "f5445ee3d4a3e37d367cdc40f6617b71129f5ff1",
       "computedHash": "ec943e6fd0e336a408d7818a8fb2ef6569f652faac66443c32606ceec65e10d5",
       "skillPath": ".github/skills/write-tests/SKILL.md",
       "source": "github/replica",
+      "sourceType": "github"
+    },
+    "writing-beats": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "5af3ce4383f995c76a4780b3d3029af8e9c69aa1a44d57a6c8bc13a820836b8a",
+      "skillPath": "skills/in-progress/writing-beats/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-fragments": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "00d286876c139f3f764e5021923f632c785dba1eb2fd7afdd9f44854a12772d2",
+      "skillPath": "skills/in-progress/writing-fragments/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-plans": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "writing-shape": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "7e06f4ca8a96c83b5b9a540c0279e998ba449e74586c77d44f9b8183c1bd8ef8",
+      "skillPath": "skills/in-progress/writing-shape/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-skills": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a",
+      "skillPath": "skills/writing-skills/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "wycheproof": {
