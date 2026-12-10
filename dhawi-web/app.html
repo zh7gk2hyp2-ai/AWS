@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0806" />
+<title>أتيليه ضاوي — تطبيق المتجر</title>
+<meta name="description" content="نموذج واجهة تطبيق الجوال لعلامة العود الفاخر أتيليه ضاوي — ثلاث شاشات: المتجر، تفاصيل المنتج، السلة." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    color-scheme: dark;
+    /* palette — dark luxury gold (per brand brief) */
+    --gold:#c9a24a;
+    --gold-bright:#e2bf6a;
+    --gold-high:#e8c879;
+    --black:#0a0806;
+    --black-2:#120a06;
+    --panel:#17100a;
+    --panel-2:#1e150c;
+    --cream:#f3ece0;
+    --rose:#d9a7a0;
+    --line:rgba(201,162,74,.22);
+    --line-soft:rgba(201,162,74,.12);
+    --ink-strong:#f6efe2;
+    --ink:#e7dcc8;
+    --ink-muted:#b9a988;
+    --ink-faint:#8f8168;
+    --on-gold:#160e04;
+
+    --font-title:"Aref Ruqaa", serif;
+    --font-body:"Amiri", serif;
+    --font-ui:"Tajawal", system-ui, sans-serif;
+
+    --r-card:18px;
+    --r-pill:999px;
+    --shadow-card:0 10px 30px -14px rgba(0,0,0,.75), 0 2px 8px -4px rgba(0,0,0,.6);
+    --shadow-gold:0 8px 20px -12px rgba(0,0,0,.8), 0 1px 0 rgba(255,236,197,.22) inset;
+  }
+
+  *{box-sizing:border-box;}
+  html{overflow-x:hidden;}
+  @media (pointer:fine){ html{ overscroll-behavior:none; } }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:var(--font-ui);
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 680px at 50% -8%, #241708 0%, rgba(36,23,8,0) 60%),
+      radial-gradient(900px 900px at 92% 112%, #1a1206 0%, rgba(26,18,6,0) 55%),
+      var(--black);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* soft film grain + vignette over the backdrop */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity:.035;mix-blend-mode:overlay;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(130% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;}
+
+  :focus-visible{outline:2px solid var(--gold-high);outline-offset:3px;border-radius:6px;}
+
+  /* ===== page shell ===== */
+  .page{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:48px 20px 72px;}
+
+  .brandhead{text-align:center;margin:8px auto 40px;max-width:720px;}
+  .brandhead .mark{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;
+  }
+  .mark .diamond{
+    width:26px;height:26px;transform:rotate(45deg);
+    border:1.5px solid var(--gold);display:grid;place-items:center;
+  }
+  .mark .diamond::after{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(0deg);}
+  .wordmark{
+    font-family:var(--font-ui);font-weight:700;letter-spacing:.42em;
+    font-size:13px;color:var(--gold-bright);
+    padding-inline-start:.42em; /* balance the tracking */
+  }
+  .brandhead h1{
+    font-family:var(--font-title);font-weight:700;color:var(--cream);
+    font-size:clamp(34px,6vw,52px);line-height:1.15;margin:.1em 0 .18em;
+    text-wrap:balance;
+  }
+  .brandhead .tag{font-family:var(--font-body);color:var(--gold-high);font-size:clamp(16px,2.4vw,20px);}
+  .brandhead .tag-en{
+    display:block;margin-top:10px;font-family:var(--font-ui);font-weight:500;
+    letter-spacing:.26em;font-size:11px;color:var(--ink-faint);text-transform:uppercase;
+  }
+  .rule{
+    width:84px;height:1px;margin:22px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ===== phones row ===== */
+  .stage{
+    display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);
+    align-items:flex-start;justify-content:center;
+  }
+
+  figure.device{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;}
+  figcaption{
+    font-family:var(--font-body);color:var(--ink-muted);font-size:15px;text-align:center;
+  }
+  figcaption b{color:var(--gold-bright);font-weight:700;font-family:var(--font-ui);}
+
+  .phone{
+    position:relative;
+    width:min(390px, calc(100vw - 40px));
+    padding:10px;border-radius:52px;
+    background:linear-gradient(160deg,#2a2114,#0c0803 60%);
+    box-shadow:
+      0 0 0 1px rgba(201,162,74,.18),
+      0 2px 2px rgba(255,255,255,.06) inset,
+      0 40px 80px -28px rgba(0,0,0,.85),
+      0 18px 40px -22px rgba(0,0,0,.7);
+  }
+  /* notch / dynamic island */
+  .phone .island{
+    position:absolute;top:20px;left:50%;transform:translateX(-50%);
+    width:108px;height:30px;background:#000;border-radius:var(--r-pill);z-index:6;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .phone .island::after{
+    content:"";position:absolute;top:50%;right:16px;transform:translateY(-50%);
+    width:8px;height:8px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #16324a, #04070a 70%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.05);
+  }
+
+  .screen{
+    position:relative;overflow:hidden;border-radius:42px;
+    height:844px;max-height:calc(100dvh - 140px);
+    min-height:620px;
+    background:var(--black-2);
+    display:flex;flex-direction:column;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);
+  }
+
+  /* ===== status bar ===== */
+  .statusbar{
+    flex:0 0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px 0;font-family:var(--font-ui);color:var(--ink-strong);
+    font-size:14px;font-weight:700;letter-spacing:.02em;z-index:5;
+  }
+  .statusbar .sig{display:flex;align-items:center;gap:7px;}
+  .statusbar svg{display:block;}
+
+  /* ===== scroll viewport ===== */
+  .view{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:none;overscroll-behavior:contain;
+  }
+  .view::-webkit-scrollbar{width:0;height:0;}
+
+  .homebar{
+    flex:0 0 auto;height:26px;display:grid;place-items:center;
+  }
+  .homebar span{width:132px;height:5px;border-radius:var(--r-pill);background:rgba(243,236,224,.85);}
+
+  /* ===== app top bar ===== */
+  .appbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:6px 18px 14px;
+  }
+  .appbar .logo{display:flex;align-items:center;gap:8px;}
+  .appbar .logo .d{
+    width:20px;height:20px;transform:rotate(45deg);border:1.3px solid var(--gold);
+    display:grid;place-items:center;
+  }
+  .appbar .logo .d::after{content:"";width:6px;height:6px;background:var(--gold);}
+  .appbar .logo .t{font-family:var(--font-title);font-size:22px;color:var(--cream);line-height:1;}
+  .iconbtn{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    color:var(--gold-bright);background:rgba(201,162,74,.08);
+    border:1px solid var(--line-soft);touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .iconbtn:hover{background:rgba(201,162,74,.16);color:var(--gold-high);}
+  .iconbtn:active{transform:scale(.94);}
+
+  /* ===== hero ===== */
+  .hero{position:relative;margin:0 14px 8px;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card);}
+  .hero img{width:100%;height:300px;object-fit:cover;object-position:center;}
+  .hero .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(10,8,6,.1) 0%, rgba(10,8,6,.2) 42%, rgba(10,8,6,.9) 100%);
+  }
+  .hero .copy{position:absolute;inset:auto 0 0 0;padding:20px;text-align:center;}
+  .hero .eyebrow{
+    font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.34em;
+    color:var(--gold-high);text-transform:uppercase;margin-bottom:6px;
+  }
+  .hero h2{font-family:var(--font-title);font-size:33px;color:var(--cream);margin:0 0 4px;line-height:1.1;}
+  .hero p{font-family:var(--font-body);font-size:15px;color:var(--ink-muted);margin:0 0 14px;}
+  .hero .cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
+    font-family:var(--font-ui);font-weight:700;font-size:14px;
+    padding:11px 22px;border-radius:var(--r-pill);box-shadow:var(--shadow-gold);
+    transition:filter .18s ease, transform .12s ease;touch-action:manipulation;
+  }
+  .hero .cta:hover{filter:brightness(1.07);}
+  .hero .cta:active{transform:scale(.97);}
+
+  /* ===== section header ===== */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;padding:20px 20px 12px;}
+  .sec-head h3{font-family:var(--font-title);font-size:23px;color:var(--cream);margin:0;}
+  .sec-head a{font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--gold-bright);}
+  .sec-head a:hover{color:var(--gold-high);text-decoration:underline;text-underline-offset:3px;}
+
+  /* ===== product grid ===== */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px 18px;}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line-soft);
+    border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card);
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 18px 38px -18px rgba(0,0,0,.85);}
+  .card .thumb{position:relative;aspect-ratio:1/1;overflow:hidden;}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .card:hover .thumb img{transform:scale(1.06);}
+  .card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.55));}
+  .badge{
+    position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+    font-family:var(--font-ui);font-weight:700;font-size:10px;letter-spacing:.12em;
+    color:var(--on-gold);background:linear-gradient(180deg,var(--gold-high),var(--gold));
+    padding:4px 10px;border-radius:var(--r-pill);
+  }
+  .card .body{padding:12px 13px 14px;}
+  .card .name{font-family:var(--font-title);font-size:19px;color:var(--cream);line-height:1.15;margin:0 0 3px;}
+  .card .notes{font-family:var(--font-body);font-size:12px;color:var(--ink-faint);line-height:1.5;margin:0 0 10px;min-height:2.6em;}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;}
+  .price{font-family:var(--font-ui);font-weight:700;color:var(--gold-bright);font-size:15px;font-variant-numeric:tabular-nums;}
+  .price small{font-weight:500;color:var(--ink-faint);font-size:11px;margin-inline-start:2px;}
+  .add{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--on-gold);
+    box-shadow:var(--shadow-gold);touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:filter .18s ease, transform .12s ease;
+  }
+  .add:hover{filter:brightness(1.08);}
+  .add:active{transform:scale(.9);}
+
+  /* ===== bottom nav ===== */
+  .tabbar{
+    position:sticky;bottom:0;z-index:4;
+    display:flex;justify-content:space-around;align-items:center;
+    padding:10px 10px 12px;
+    background:linear-gradient(180deg, rgba(18,10,6,.4), rgba(12,8,4,.96));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-family:var(--font-ui);font-size:11px;font-weight:500;color:var(--ink-faint);
+    padding:4px 10px;min-width:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:color .18s ease;
+  }
+  .tab svg{width:22px;height:22px;}
+  .tab:hover{color:var(--ink-muted);}
+  .tab[aria-current="page"]{color:var(--gold-high);}
+  .tab[aria-current="page"] .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:1px;}
+  .tab .dot{width:5px;height:5px;}
+
+  /* ===== product detail ===== */
+  .pd-top{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 10px;}
+  .pd-hero{position:relative;margin:0 14px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-card);}
+  .pd-hero img{width:100%;height:360px;object-fit:cover;object-position:center 42%;}
+  .pd-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,0) 50%,rgba(10,8,6,.75));}
+  .pd-hero .thumbs{position:absolute;inset-inline-end:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;}
+  .pd-hero .thumbs span{
+    width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+    background-size:cover;background-position:center;opacity:.55;transition:opacity .2s ease;
+  }
+  .pd-hero .thumbs span.on{opacity:1;border-color:var(--gold-bright);box-shadow:0 0 0 2px rgba(201,162,74,.3);}
+
+  .pd-body{padding:18px 22px 10px;}
+  .pd-body .eyebrow{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--gold-high);text-transform:uppercase;}
+  .pd-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 0 8px;}
+  .pd-title-row h2{font-family:var(--font-title);font-size:34px;color:var(--cream);margin:0;line-height:1.08;}
+  .pd-price{font-family:var(--font-ui);font-weight:700;color:var(--gold-bright);font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .pd-price small{display:block;font-weight:500;font-size:11px;color:var(--ink-faint);text-align:left;}
+  .rating{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:13px;color:var(--ink-muted);margin-bottom:16px;}
+  .rating .stars{color:var(--gold-bright);letter-spacing:2px;font-size:15px;}
+  .rating b{color:var(--ink-strong);font-weight:700;}
+
+  .notes-label{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--ink-muted);letter-spacing:.06em;margin:0 0 8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .chip{
+    font-family:var(--font-body);font-size:14px;color:var(--gold-high);
+    background:rgba(201,162,74,.08);border:1px solid var(--line);
+    padding:7px 14px;border-radius:var(--r-pill);
+  }
+  .pd-desc{font-family:var(--font-body);font-size:15px;line-height:1.85;color:var(--ink);margin:0 0 20px;}
+
+  .size-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .size-row .lbl{font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--ink-strong);}
+  .sizes{display:flex;gap:10px;margin-bottom:8px;}
+  .size{
+    flex:1;font-family:var(--font-ui);font-weight:700;font-size:14px;color:var(--ink-muted);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;
+    padding:12px 6px;text-align:center;line-height:1.2;touch-action:manipulation;
+    transition:border-color .18s ease, color .18s ease, background-color .18s ease;
+  }
+  .size small{display:block;font-weight:500;font-size:11px;color:var(--ink-faint);margin-top:2px;}
+  .size:hover{border-color:var(--line);color:var(--ink);}
+  .size[aria-pressed="true"]{
+    color:var(--gold-high);border-color:var(--gold);background:rgba(201,162,74,.1);
+  }
+  .size[aria-pressed="true"] small{color:var(--gold-bright);}
+
+  /* ===== sticky action ===== */
+  .sticky-cta{
+    position:sticky;bottom:0;z-index:4;padding:14px 18px 16px;
+    display:flex;gap:12px;align-items:center;
+    background:linear-gradient(180deg, rgba(18,10,6,.35), rgba(12,8,4,.97));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .btn-gold{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--font-ui);font-weight:700;font-size:16px;color:var(--on-gold);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    padding:16px;border-radius:16px;box-shadow:var(--shadow-gold);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:filter .18s ease, transform .12s ease;
+  }
+  .btn-gold:hover{filter:brightness(1.07);}
+  .btn-gold:active{transform:scale(.985);}
+  .btn-ghost{
+    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;
+    color:var(--gold-bright);background:rgba(201,162,74,.08);border:1px solid var(--line);
+    transition:background-color .18s ease, transform .12s ease;touch-action:manipulation;
+  }
+  .btn-ghost:hover{background:rgba(201,162,74,.16);}
+  .btn-ghost:active{transform:scale(.95);}
+
+  /* ===== cart ===== */
+  .screen-title{font-family:var(--font-title);font-size:26px;color:var(--cream);margin:0;}
+  .cart-count{font-family:var(--font-ui);font-size:12px;color:var(--ink-faint);}
+  .cart-list{padding:8px 16px 4px;display:flex;flex-direction:column;gap:12px;}
+  .line{
+    display:flex;gap:12px;align-items:center;background:var(--panel);
+    border:1px solid var(--line-soft);border-radius:16px;padding:10px;
+  }
+  .line .ph{width:72px;height:72px;border-radius:12px;overflow:hidden;flex:0 0 auto;}
+  .line .ph img{width:100%;height:100%;object-fit:cover;}
+  .line .info{flex:1;min-width:0;}
+  .line .info h4{font-family:var(--font-title);font-size:18px;color:var(--cream);margin:0 0 2px;line-height:1.1;}
+  .line .info .meta{font-family:var(--font-body);font-size:12px;color:var(--ink-faint);margin:0 0 6px;}
+  .line .info .price{font-size:14px;}
+  .stepper{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;}
+  .stepper .qtybtns{display:flex;align-items:center;gap:8px;}
+  .qbtn{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(201,162,74,.08);border:1px solid var(--line);color:var(--gold-bright);
+    font-weight:700;touch-action:manipulation;transition:background-color .18s ease, transform .12s ease;
+  }
+  .qbtn:hover{background:rgba(201,162,74,.16);}
+  .qbtn:active{transform:scale(.9);}
+  .qty{font-family:var(--font-ui);font-weight:700;font-size:14px;color:var(--ink-strong);min-width:18px;text-align:center;font-variant-numeric:tabular-nums;}
+
+  .promo{margin:14px 16px 4px;display:flex;gap:10px;}
+  .promo input{
+    flex:1;font-family:var(--font-body);font-size:14px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;
+  }
+  .promo input::placeholder{color:var(--ink-faint);}
+  .promo input:focus-visible{outline:2px solid var(--gold-high);outline-offset:1px;border-color:var(--gold);}
+  .promo button{
+    font-family:var(--font-ui);font-weight:700;font-size:13px;color:var(--gold-high);
+    background:rgba(201,162,74,.1);border:1px solid var(--line);border-radius:12px;padding:0 16px;
+    transition:background-color .18s ease;
+  }
+  .promo button:hover{background:rgba(201,162,74,.18);}
+
+  .summary{margin:16px 16px 0;padding:16px 16px 6px;border-top:1px dashed var(--line);}
+  .srow{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-ui);font-size:14px;padding:7px 0;color:var(--ink-muted);}
+  .srow span:last-child{color:var(--ink-strong);font-weight:500;font-variant-numeric:tabular-nums;}
+  .srow.total{
+    margin-top:8px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:17px;color:var(--cream);font-weight:700;
+  }
+  .srow.total span:last-child{color:var(--gold-bright);font-weight:700;font-size:20px;}
+
+  /* ===== entrance motion ===== */
+  @media (prefers-reduced-motion:no-preference){
+    figure.device{opacity:0;transform:translateY(22px);animation:rise .7s cubic-bezier(.22,.8,.3,1) forwards;}
+    figure.device:nth-child(2){animation-delay:.1s;}
+    figure.device:nth-child(3){animation-delay:.2s;}
+    @keyframes rise{to{opacity:1;transform:none;}}
+  }
+
+  @media (max-width:860px){
+    .page{padding:34px 16px 56px;}
+    .screen{height:812px;max-height:none;}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="brandhead">
+    <div class="mark" aria-hidden="true"><span class="diamond"></span></div>
+    <div class="wordmark" translate="no">ATELIER&nbsp;DHAWI</div>
+    <h1>أتيليه ضاوي</h1>
+    <p class="tag">يولد من الصمت</p>
+    <span class="tag-en" translate="no">An Experience of Elegance · Real Saudi Oud</span>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <div class="stage">
+
+    <!-- ======================= SCREEN 1 · HOME ======================= -->
+    <figure class="device">
+      <div class="phone">
+        <div class="island" aria-hidden="true"></div>
+        <div class="screen">
+
+          <!-- status bar -->
+          <div class="statusbar" aria-hidden="true">
+            <span>٩:٤١</span>
+            <span class="sig">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 4.2C5 1 12 1 16 4.2M3.3 6.8C6 4.6 11 4.6 13.7 6.8M6 9.3c1.5-1 3.5-1 5 0" stroke-linecap="round"/></svg>
+              <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="3" y="3" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="23" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".6"/></svg>
+            </span>
+          </div>
+
+          <div class="view">
+            <!-- app bar -->
+            <div class="appbar">
+              <div class="logo">
+                <span class="d" aria-hidden="true"></span>
+                <span class="t">ضاوي</span>
+              </div>
+              <button class="iconbtn" type="button" aria-label="بحث في المتجر">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+
+            <!-- hero -->
+            <section class="hero">
+              <img src="img/six-originals.jpg" alt="مجموعة الستة الأصيلة — ست زجاجات عطر فاخرة تحت إضاءة ذهبية" width="390" height="300" />
+              <div class="veil" aria-hidden="true"></div>
+              <div class="copy">
+                <div class="eyebrow">المجموعة المميزة</div>
+                <h2>الستة الأصيلة</h2>
+                <p>من الكمبودي إلى البورمي</p>
+                <a class="cta" href="#">اكتشف المجموعة
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </section>
+
+            <!-- featured -->
+            <div class="sec-head">
+              <h3>تاج المجموعة</h3>
+              <a href="#">عرض الكل</a>
+            </div>
+
+            <div class="grid">
+              <!-- card 1 -->
+              <article class="card">
+                <div class="thumb">
+                  <img src="img/oud-world.jpg" alt="عطر نسمة الملوك — زجاجة سوداء على خلفية غروب صحراوي" width="180" height="180" loading="lazy" />
+                </div>
+                <div class="body">
+                  <h4 class="name">نسمة الملوك</h4>
+                  <p class="notes">عود · ورد طائفي · زعفران · عنبر</p>
+                  <div class="foot">
+                    <span class="price">٢٤٠<small>ر.س</small></span>
+                    <button class="add" type="button" aria-label="أضف نسمة الملوك إلى السلة">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- card 2 -->
+              <article class="card">
+                <div class="thumb">
+                  <img src="img/asala.jpg" alt="عطر الملكي — زجاجات عطر سوداء على رخام مع شعار العلامة" width="180" height="180" loading="lazy" />
+                </div>
+                <div class="body">
+                  <h4 class="name">الملكي</h4>
+                  <p class="notes">هندي · كمبودي · زعفران</p>
+                  <div class="foot">
+                    <span class="price">٢٥٠<small>ر.س</small></span>
+                    <button class="add" type="button" aria-label="أضف الملكي إلى السلة">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- card 3 -->
+              <article class="card">
+                <div class="thumb">
+                  <img src="img/forest.jpg" alt="عطر ليالي الكمبودي — زجاجة وسط غابة خضراء" width="180" height="180" loading="lazy" />
+                </div>
+                <div class="body">
+                  <h4 class="name">ليالي الكمبودي</h4>
+                  <p class="notes">كمبودي · بتلات ورد · صندل</p>
+                  <div class="foot">
+                    <span class="price">١٩٠<small>ر.س</small></span>
+                    <button class="add" type="button" aria-label="أضف ليالي الكمبودي إلى السلة">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- card 4 -->
+              <article class="card">
+                <span class="badge">جديد</span>
+                <div class="thumb">
+                  <img src="img/rose.jpg" alt="مخلط صندل ورد — بتلات ورد وردية مع صندل كريمي" width="180" height="180" loading="lazy" />
+                </div>
+                <div class="body">
+                  <h4 class="name">مخلط صندل ورد</h4>
+                  <p class="notes">ورد الطائف · صندل كريمي</p>
+                  <div class="foot">
+                    <span class="price">٨٥<small>ر.س</small></span>
+                    <button class="add" type="button" aria-label="أضف مخلط صندل ورد إلى السلة">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- bottom nav -->
+            <nav class="tabbar" aria-label="التنقل الرئيسي">
+              <a class="tab" href="#" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>
+                الرئيسية
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+              <a class="tab" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+                المتجر
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+              <a class="tab" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.6 3.6 0 0 1 12 7a3.6 3.6 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
+                المفضلة
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+              <a class="tab" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-4 4.5-5.5 7-5.5S18 16 19 20"/></svg>
+                حسابي
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="homebar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <figcaption><b>الرئيسية</b> · المتجر</figcaption>
+    </figure>
+
+    <!-- ======================= SCREEN 2 · PRODUCT DETAIL ======================= -->
+    <figure class="device">
+      <div class="phone">
+        <div class="island" aria-hidden="true"></div>
+        <div class="screen">
+
+          <div class="statusbar" aria-hidden="true">
+            <span>٩:٤١</span>
+            <span class="sig">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 4.2C5 1 12 1 16 4.2M3.3 6.8C6 4.6 11 4.6 13.7 6.8M6 9.3c1.5-1 3.5-1 5 0" stroke-linecap="round"/></svg>
+              <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="3" y="3" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="23" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".6"/></svg>
+            </span>
+          </div>
+
+          <div class="view">
+            <div class="pd-top">
+              <button class="iconbtn" type="button" aria-label="رجوع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div style="display:flex;gap:10px;">
+                <button class="iconbtn" type="button" aria-label="مشاركة المنتج">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg>
+                </button>
+                <button class="iconbtn" type="button" aria-label="أضف إلى المفضلة">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.4A3.6 3.6 0 0 1 12 7a3.6 3.6 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <section class="pd-hero">
+              <img src="img/oud-world.jpg" alt="عطر نسمة الملوك — زجاجة العود السوداء أمام غروب صحراوي ذهبي" width="362" height="360" />
+              <div class="veil" aria-hidden="true"></div>
+              <div class="thumbs" aria-hidden="true">
+                <span class="on" style="background-image:url('img/oud-world.jpg')"></span>
+                <span style="background-image:url('img/golden-drop.jpg')"></span>
+                <span style="background-image:url('img/seal.jpg')"></span>
+              </div>
+            </section>
+
+            <div class="pd-body">
+              <div class="eyebrow">تاج المجموعة</div>
+              <div class="pd-title-row">
+                <h2>نسمة الملوك</h2>
+                <span class="pd-price">٢٤٠ <small>ريال سعودي</small></span>
+              </div>
+
+              <div class="rating">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <b>٤٫٩</b>
+                <span>(١٢٨ تقييماً)</span>
+              </div>
+
+              <p class="notes-label">المكوّنات العطرية</p>
+              <div class="chips">
+                <span class="chip">عود</span>
+                <span class="chip">ورد طائفي</span>
+                <span class="chip">زعفران</span>
+                <span class="chip">عنبر</span>
+                <span class="chip">هيل</span>
+              </div>
+
+              <p class="pd-desc">تاج مجموعة أتيليه ضاوي؛ عودٌ أصيل يتعانق مع الورد الطائفي والزعفران، ليولد من الصمت عطرٌ يليق بالملوك ويدوم على البشرة ساعات طويلة.</p>
+
+              <div class="size-row">
+                <span class="lbl">اختر الحجم</span>
+              </div>
+              <div class="sizes" role="group" aria-label="اختيار حجم العبوة">
+                <button class="size" type="button" aria-pressed="false">٣٠ مل<small>١٤٠ ر.س</small></button>
+                <button class="size" type="button" aria-pressed="true">٥٠ مل<small>٢٤٠ ر.س</small></button>
+                <button class="size" type="button" aria-pressed="false">١٠٠ مل<small>٣٨٠ ر.س</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sticky-cta">
+            <button class="btn-gold" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+              أضف للسلة
+            </button>
+            <button class="btn-ghost" type="button" aria-label="اطلب عبر واتساب">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.8 12.2l-.3.5.6 2.1-2.2-.6-.5.3A8 8 0 1 1 12 4zm-3.4 3.9c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.8 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.5s0-.4-.1-.5c-.1-.1-.6-1.4-.8-1.9-.2-.4-.4-.4-.6-.4z"/></svg>
+            </button>
+          </div>
+
+          <div class="homebar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <figcaption><b>تفاصيل المنتج</b> · نسمة الملوك</figcaption>
+    </figure>
+
+    <!-- ======================= SCREEN 3 · CART ======================= -->
+    <figure class="device">
+      <div class="phone">
+        <div class="island" aria-hidden="true"></div>
+        <div class="screen">
+
+          <div class="statusbar" aria-hidden="true">
+            <span>٩:٤١</span>
+            <span class="sig">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 4.2C5 1 12 1 16 4.2M3.3 6.8C6 4.6 11 4.6 13.7 6.8M6 9.3c1.5-1 3.5-1 5 0" stroke-linecap="round"/></svg>
+              <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="3" y="3" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="23" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".6"/></svg>
+            </span>
+          </div>
+
+          <div class="view">
+            <div class="appbar">
+              <button class="iconbtn" type="button" aria-label="رجوع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div style="text-align:center;">
+                <h2 class="screen-title">السلة</h2>
+                <span class="cart-count">٣ منتجات</span>
+              </div>
+              <span class="iconbtn" style="visibility:hidden" aria-hidden="true"></span>
+            </div>
+
+            <div class="cart-list">
+              <!-- item 1 -->
+              <div class="line">
+                <div class="ph"><img src="img/oud-world.jpg" alt="نسمة الملوك" width="72" height="72" loading="lazy" /></div>
+                <div class="info">
+                  <h4>نسمة الملوك</h4>
+                  <p class="meta">٥٠ مل · تاج المجموعة</p>
+                  <span class="price">٢٤٠ <small>ر.س</small></span>
+                </div>
+                <div class="stepper">
+                  <div class="qtybtns">
+                    <button class="qbtn" type="button" aria-label="إنقاص الكمية">−</button>
+                    <span class="qty">١</span>
+                    <button class="qbtn" type="button" aria-label="زيادة الكمية">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- item 2 -->
+              <div class="line">
+                <div class="ph"><img src="img/forest.jpg" alt="ليالي الكمبودي" width="72" height="72" loading="lazy" /></div>
+                <div class="info">
+                  <h4>ليالي الكمبودي</h4>
+                  <p class="meta">٥٠ مل · صيفي للجنسين</p>
+                  <span class="price">١٩٠ <small>ر.س</small></span>
+                </div>
+                <div class="stepper">
+                  <div class="qtybtns">
+                    <button class="qbtn" type="button" aria-label="إنقاص الكمية">−</button>
+                    <span class="qty">١</span>
+                    <button class="qbtn" type="button" aria-label="زيادة الكمية">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- item 3 -->
+              <div class="line">
+                <div class="ph"><img src="img/rose.jpg" alt="مخلط صندل ورد" width="72" height="72" loading="lazy" /></div>
+                <div class="info">
+                  <h4>مخلط صندل ورد</h4>
+                  <p class="meta">٣٠ مل · رقيّ يومي</p>
+                  <span class="price">٨٥ <small>ر.س</small></span>
+                </div>
+                <div class="stepper">
+                  <div class="qtybtns">
+                    <button class="qbtn" type="button" aria-label="إنقاص الكمية">−</button>
+                    <span class="qty">١</span>
+                    <button class="qbtn" type="button" aria-label="زيادة الكمية">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="promo">
+              <input type="text" name="promo" inputmode="latin" autocomplete="off" spellcheck="false" aria-label="رمز الخصم" placeholder="أدخل رمز الخصم…" />
+              <button type="button">تطبيق</button>
+            </div>
+
+            <div class="summary">
+              <div class="srow"><span>المجموع الفرعي</span><span>٥١٥ ر.س</span></div>
+              <div class="srow"><span>الشحن</span><span>٢٥ ر.س</span></div>
+              <div class="srow"><span>الخصم</span><span>٠ ر.س</span></div>
+              <div class="srow total"><span>الإجمالي</span><span>٥٤٠ ر.س</span></div>
+            </div>
+          </div>
+
+          <div class="sticky-cta">
+            <button class="btn-gold" type="button">
+              إتمام الطلب
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="homebar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <figcaption><b>السلة</b> · الدفع</figcaption>
+    </figure>
+
+  </div>
+</main>
+</body>
+</html>
