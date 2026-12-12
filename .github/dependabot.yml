@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # npm deps tracked at repo root (package.json → framer-motion)
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+  # GitHub Actions workflow versions
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
