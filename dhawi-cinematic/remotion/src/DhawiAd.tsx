@@ -67,13 +67,26 @@ const Hero: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <AbsoluteFill style={{ opacity: fade(frame, 0, 20, 140, 25) }}>
+        {/* push the bottle down + slight scale so the top third stays clean for type */}
         <OffthreadVideo
           src={staticFile("hero.mp4")}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: "translateY(180px) scale(1.04)",
+          }}
           muted
         />
       </AbsoluteFill>
       <Vignette strength={0.92} />
+      {/* top scrim so the brand name reads on clean darkness */}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,7,5,0.98) 18%, rgba(10,7,5,0.72) 34%, rgba(10,7,5,0) 52%)",
+        }}
+      />
       {/* eyebrow */}
       <AbsoluteFill
         style={{
