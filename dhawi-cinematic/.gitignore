@@ -1,0 +1,7 @@
+# build + heavy artifacts (reproducible)
+remotion/node_modules/
+remotion/out/
+remotion/public/hero.mp4
+remotion/public/img/
+remotion/public/fonts/
+*.mp4
