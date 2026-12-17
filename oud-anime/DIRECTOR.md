@@ -31,7 +31,7 @@ grain, delicate linework. 2.4:1 cinematic composition. Reverent, lonely, intimat
 | `@oud_tree` | Ancient gnarled agarwood tree, bark bleeding glowing golden resin | `c5105cd6-b55f-4f3c-82e7-26cee112850d` | `assets/03_tree.png` ✅ |
 | `@golden_drop` | A single luminous golden drop of oud oil in cupped hands | `e84e6c85-54a4-4334-9809-7ba8915f720f` | `assets/06_drop.png` ✅ |
 | `@desert` | Vast golden dunes at dusk, one lone tree on the horizon | — | (in 01) |
-| `@vial` | Small glass vial holding a glowing drop of oud oil | — | ⬜ |
+| `@vial` | Small glass vial holding a glowing drop of oud oil | `7f58b0fe-c2c5-4e1f-bc2d-fc6f310f3609` | `assets/07_night.png` ✅ |
 
 > **How consistency works:** when a shot lists `@wanderer`, Claude passes that job id as an `image_references`
 > media to the image model, so the same face/costume returns. Same trick PJ Ace's board uses.
@@ -81,15 +81,17 @@ Claude generates the still first; on your OK it animates (Kling 4.5, image→vid
   embers and spores drift up, mist rolls at the roots.`
 - **SUB:** «شجرةٌ تنزف ذهباً.» / *A tree that bleeds gold.*
 
-### Shot 4 — Hand on the bark ⬜ still
+### Shot 4 — Hand on the bark ✅ still
 - **@refs:** `@wanderer` (hand + sleeve), `@oud_tree`
+- **Still:** done — `assets/04_hand.png` · job `9f5823da-40de-47ba-859d-729b97a2c0ea`
 - **Still prompt:** `[STYLE PREFIX] · a weathered hand of @wanderer presses flat against the glowing cracked bark of
   @oud_tree, golden resin light spilling between the fingers, three-quarter MCU, dusk.`
 - **Kling:** `CUT 1: the hand settles on the bark; resin light swells under the palm; faint heartbeat glow.`
 - **SUB:** «لا يُؤخذ العود… يُستأذن.» / *The oud is not taken — it is asked.*
 
-### Shot 5 — The resin wells up ⬜ still
+### Shot 5 — The resin wells up ✅ still
 - **@refs:** `@oud_tree`, `@golden_drop`
+- **Still:** done — `assets/05_resin.png` · job `1ed1c1b4-9ee0-4939-8527-ad7ec794428b`
 - **Still prompt:** `[STYLE PREFIX] · extreme macro insert of @oud_tree bark: a bead of molten golden oud resin
   swells out of a crack, trembling, catching the light, about to fall. Dark intimate background.`
 - **Kling:** `CUT 1: the bead grows, quivers, and a single @golden_drop detaches and begins to fall in slow motion.`
@@ -102,15 +104,17 @@ Claude generates the still first; on your OK it animates (Kling 4.5, image→vid
   palms and settles; light radiates and breathes; dust motes drift through the glow. Long reverent hold.`
 - **SUB:** «قطرةٌ واحدة… تكفي.» / *A single drop… is enough.*
 
-### Shot 7 — Night, the distilled light ⬜ still
+### Shot 7 — Night, the distilled light ✅ still
 - **@refs:** `@wanderer`, `@vial`
+- **Still:** done — `assets/07_night.png` · job `7f58b0fe-c2c5-4e1f-bc2d-fc6f310f3609`
 - **Still prompt:** `[STYLE PREFIX] · night, @wanderer kneels by a small ember fire, holding up @vial — a glass vial
   with the glowing golden drop inside; warm firelight on his face, stars above, MS.`
 - **Kling:** `CUT 1: firelight flickers on the vial; the drop glows softly; he exhales; embers rise.`
 - **SUB:** «حفظها… ليحكيها.» / *He kept it, to tell its tale.*
 
-### Shot 8 — Dawn, he walks on + title ⬜ still
+### Shot 8 — Dawn, he walks on + title ✅ still
 - **@refs:** `@wanderer`, `@desert`
+- **Still:** done — `assets/08_dawn.png` · job `02325868-1981-4bcb-8d7e-5e26a412080d`
 - **Still prompt:** `[STYLE PREFIX] · dawn, @wanderer walks toward the rising sun across soft dunes, @vial glowing
   at his side, long shadow behind, hopeful warm light, WIDE.`
 - **Kling:** `CUT 1: he walks on, sun flares gently, sand drifts; slow, settling. Fade to title.`
