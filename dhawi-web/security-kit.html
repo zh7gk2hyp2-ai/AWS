@@ -1,0 +1,508 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-Launch Security Kit</title>
+<meta name="description" content="قائمة فحص أمنية تفاعلية قبل إطلاق موقعك أو تطبيقك — 27 فحصًا على نمط OWASP مع أوامر جاهزة للصق في Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --surface:#ffffff;
+    --surface-2:#eef2f7;
+    --ink:#1b2330;
+    --ink-soft:#505c6e;
+    --ink-faint:#7b8798;
+    --line:#dde3ec;
+    --brand:#2563a8;
+    --brand-ink:#1d4f87;
+    --accent:#0f9d7a;
+    --accent-strong:#0a7a5e;
+    --accent-soft:#e3f5ef;
+    --code-bg:#f1f4f9;
+    --code-ink:#243049;
+    --focus:#2563a8;
+    --shadow:0 1px 2px rgba(20,30,48,.05), 0 6px 20px rgba(20,30,48,.05);
+    --radius:14px;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --bg:#0e141c;
+      --surface:#151d28;
+      --surface-2:#1b2532;
+      --ink:#e6ecf4;
+      --ink-soft:#a7b4c5;
+      --ink-faint:#74839a;
+      --line:#283546;
+      --brand:#5fa0e0;
+      --brand-ink:#8dbdee;
+      --accent:#38c9a0;
+      --accent-strong:#38c9a0;
+      --accent-soft:#12302a;
+      --code-bg:#0c1219;
+      --code-ink:#c7d4e6;
+      --focus:#5fa0e0;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e141c;--surface:#151d28;--surface-2:#1b2532;--ink:#e6ecf4;--ink-soft:#a7b4c5;--ink-faint:#74839a;
+    --line:#283546;--brand:#5fa0e0;--brand-ink:#8dbdee;--accent:#38c9a0;--accent-strong:#38c9a0;--accent-soft:#12302a;
+    --code-bg:#0c1219;--code-ink:#c7d4e6;--focus:#5fa0e0;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+
+  /* Header */
+  header{padding:40px 0 24px}
+  .kicker{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;
+    color:var(--brand-ink);background:var(--accent-soft);border:1px solid var(--line);
+    padding:5px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  h1{font-size:clamp(26px,5.5vw,38px);line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  .lede{color:var(--ink-soft);font-size:clamp(15px,3.2vw,17px);margin:0;max-width:62ch}
+  .theme-toggle{
+    position:fixed;inset-block-start:14px;inset-inline-end:14px;z-index:20;
+    width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;
+    box-shadow:var(--shadow);display:grid;place-items:center;
+  }
+
+  /* Progress */
+  .progress-card{
+    position:sticky;top:12px;z-index:10;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 18px;margin:8px 0 28px;
+  }
+  .progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .progress-count{font-weight:800;font-size:17px}
+  .progress-count b{color:var(--accent);font-size:22px}
+  .reset-btn{
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft);
+    font-family:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;cursor:pointer;
+  }
+  .bar{height:10px;background:var(--surface-2);border-radius:999px;margin-top:12px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));
+    border-radius:999px;transition:width .35s ease}
+  .done-msg{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent-strong);display:none}
+  .done-msg.show{display:block}
+
+  /* Sections */
+  .section{margin:30px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .section-head h2{font-size:19px;margin:0;font-weight:800}
+  .section-head .en{color:var(--ink-faint);font-size:13px;font-weight:500}
+  .section-head .tally{margin-inline-start:auto;font-size:13px;color:var(--ink-faint);font-weight:600}
+
+  /* Item card */
+  .item{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 16px 14px;margin-bottom:12px;transition:border-color .2s,opacity .2s;
+  }
+  .item.checked{opacity:.72;border-color:var(--accent)}
+  .item-top{display:flex;gap:12px;align-items:flex-start}
+  .chk-label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;flex:1;min-width:0}
+  .chk-label input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;margin-top:3px;
+    width:22px;height:22px;border:2px solid var(--line);border-radius:7px;background:var(--surface-2);
+    cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s;
+  }
+  .chk-label input:checked{background:var(--accent);border-color:var(--accent)}
+  .chk-label input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px)}
+  .num{
+    flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+    color:var(--brand-ink);background:var(--accent-soft);border:1px solid var(--line);
+    border-radius:7px;padding:2px 7px;margin-top:2px;
+  }
+  .titles{min-width:0}
+  .titles .ar{font-weight:700;font-size:16px;display:block}
+  .titles .en{font-size:13px;color:var(--ink-faint);font-weight:500;direction:ltr;unicode-bidi:plaintext}
+  .why{color:var(--ink-soft);font-size:14.5px;margin:10px 0 0;padding-inline-start:34px}
+
+  /* Prompt block */
+  .prompt-wrap{margin:12px 0 0;padding-inline-start:34px}
+  .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .prompt-head span{font-size:12.5px;font-weight:700;color:var(--ink-faint)}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--brand-ink);
+    font-family:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:9px;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .copy-btn:hover{background:var(--accent-soft)}
+  .copy-btn.copied{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .prompt{
+    background:var(--code-bg);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:0;font-family:"JetBrains Mono","Tajawal",monospace;
+    font-size:13px;line-height:1.75;color:var(--code-ink);
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  }
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13px;text-align:center}
+  footer a{color:var(--brand-ink)}
+
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+  .chk-label input:focus-visible{outline-offset:3px}
+
+  @media (max-width:430px){
+    .why,.prompt-wrap{padding-inline-start:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    .bar>i{transition:none}
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">◐</button>
+
+<div class="wrap">
+  <header>
+    <span class="kicker">OWASP-style · قبل الإطلاق</span>
+    <h1>حقيبة الأمان قبل الإطلاق</h1>
+    <p class="lede">٢٧ فحصًا أمنيًا عمليًا تمر عليها قبل أن تطلق موقعك أو تطبيقك — لتتأكد أن الباب مُقفل في وجه المخترقين. كل بند معه أمر جاهز تنسخه وتلصقه في Claude لينفّذه أو يتحقق منه داخل مشروعك.</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <div class="progress-count"><b id="pcDone">0</b> / <span id="pcTotal">27</span> <span id="pcWord">فحص مكتمل</span></div>
+      <button class="reset-btn" id="resetBtn" type="button">تصفير الكل</button>
+    </div>
+    <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0" id="barRole"><i id="barFill"></i></div>
+    <div class="done-msg" id="doneMsg">✓ أكملت كل الفحوص. مشروعك جاهز لمراجعة أمنية نهائية قبل الإطلاق.</div>
+  </div>
+
+  <main id="list"></main>
+
+  <footer>
+    قائمة إرشادية مبنية على مبادئ OWASP — ليست بديلاً عن اختبار اختراق احترافي قبل الإطلاق.<br>
+    الحالة محفوظة محليًا في متصفحك فقط (localStorage).
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---- Content: 27 checks across 13 themes ---- */
+const SECTIONS = [
+  { ar:"المصادقة وتسجيل الدخول", en:"Authentication", items:[
+    { ar:"تجزئة كلمات المرور بخوارزمية قوية", en:"Strong password hashing (bcrypt / argon2id)",
+      why:"تخزين كلمة المرور كنص صريح أو بتجزئة ضعيفة يعني تسريبها كاملة عند أي اختراق لقاعدة البيانات.",
+      prompt:"راجع كيفية تخزين كلمات المرور في مشروعي. تأكد أننا نستخدم bcrypt أو argon2id مع salt تلقائي و cost factor مناسب، ولا نخزّن أي كلمة مرور كنص صريح (plaintext) أو بـ MD5/SHA1. أصلح أي موضع مخالف." },
+    { ar:"إدارة جلسات آمنة", en:"Secure session management",
+      why:"الجلسات الضعيفة أو التي لا تنتهي صلاحيتها تسمح بسرقة الحساب (session hijacking / fixation).",
+      prompt:"افحص إدارة الجلسات (session management) في مشروعي: تأكد أن session IDs عشوائية وطويلة، وأننا نعيد توليد session ID عند تسجيل الدخول (session rotation)، ونضبط انتهاء صلاحية (expiry / idle timeout) ونلغي الجلسة فعليًا عند تسجيل الخروج." },
+    { ar:"التحقق بخطوتين وسياسة كلمات المرور", en:"MFA + password policy",
+      why:"كلمة المرور وحدها لا تكفي؛ التحقق بخطوتين يوقف معظم هجمات سرقة الحسابات.",
+      prompt:"أضف أو راجع دعم التحقق بخطوتين (MFA / 2FA عبر TOTP) للحسابات الحساسة، وافرض سياسة حد أدنى لقوة كلمة المرور مع فحصها مقابل قوائم كلمات المرور المسربة الشائعة (breached password check)." },
+  ]},
+  { ar:"الصلاحيات والتحكم بالوصول", en:"Authorization & access control", items:[
+    { ar:"التحقق من الصلاحية على الخادم لكل مسار", en:"Server-side access control on every route",
+      why:"إخفاء رابط /admin من الواجهة لا يحميه؛ أي مستخدم قد يصل إليه مباشرة ما لم يُفحص على الخادم.",
+      prompt:"راجع كل المسارات الحساسة (مثل /admin ولوحات التحكم و APIs الإدارية) وتأكد أن التحقق من الصلاحية (authorization) يتم على الخادم (server-side) في كل طلب وليس فقط بإخفاء الروابط في الواجهة. طبّق مبدأ deny-by-default." },
+    { ar:"منع الوصول لكائنات مستخدمين آخرين (IDOR)", en:"Object-level authorization (IDOR)",
+      why:"تغيير رقم في الرابط مثل /invoice/123 قد يكشف بيانات مستخدم آخر إن لم نتحقق من الملكية.",
+      prompt:"افحص نقاط النهاية التي تستقبل معرّف كائن (object ID) وتأكد أننا نتحقق أن الكائن يخص المستخدم الحالي (ownership check) لمنع ثغرة IDOR، واستبدل المعرّفات التسلسلية المكشوفة بـ UUID عشوائي حيثما أمكن." },
+  ]},
+  { ar:"التحقق من المدخلات ومنع الحقن", en:"Input validation & injection", items:[
+    { ar:"منع حقن SQL", en:"SQL injection prevention",
+      why:"دمج مدخلات المستخدم مباشرة في استعلام SQL يسمح بسرقة أو حذف قاعدة البيانات بالكامل.",
+      prompt:"افحص كل استعلامات قاعدة البيانات في مشروعي وتأكد أننا نستخدم parameterized queries / prepared statements (أو ORM آمن) ولا نبني أي استعلام SQL عن طريق دمج نصوص مع مدخلات المستخدم. أصلح أي استعلام مبني بالدمج." },
+    { ar:"منع حقن الأوامر و NoSQL", en:"Command & NoSQL injection",
+      why:"تمرير مدخلات المستخدم إلى أوامر النظام أو استعلامات NoSQL دون تعقيم يفتح الباب لتنفيذ أوامر خبيثة.",
+      prompt:"ابحث عن أي استدعاء لأوامر النظام (shell / exec / spawn) أو استعلامات NoSQL تستخدم مدخلات المستخدم، وتأكد من استخدام واجهات آمنة (تمرير arguments كمصفوفة، لا دمج نصي) وتعقيم/تحقق المدخلات لمنع command injection و NoSQL injection." },
+    { ar:"التحقق من المدخلات على الخادم بقائمة سماح", en:"Server-side input validation (allowlist)",
+      why:"التحقق في الواجهة فقط يمكن تجاوزه؛ الخادم هو خط الدفاع الحقيقي.",
+      prompt:"راجع التحقق من المدخلات (input validation) في مشروعي وتأكد أنه يتم على الخادم باستخدام قائمة سماح (allowlist) للنوع والطول والصيغة لكل حقل، وليس فقط في الواجهة الأمامية (client-side). أضف مخططات تحقق (schema validation) للمدخلات." },
+  ]},
+  { ar:"أمان رفع الملفات", en:"File upload safety", items:[
+    { ar:"تقييد نوع وحجم الملفات المرفوعة", en:"Restrict file type & size",
+      why:"السماح برفع .exe أو ملفات ضخمة يؤدي لتنفيذ برمجيات خبيثة أو تعطيل الخادم (DoS).",
+      prompt:"راجع آلية رفع الملفات (file upload): ارفض الامتدادات الخطرة مثل .exe/.php/.sh واسمح فقط بالأنواع المطلوبة (مثل الصور)، وتحقق من نوع المحتوى الفعلي (MIME / magic bytes) لا الامتداد فقط، وافرض حدًا أقصى للحجم (size cap)." },
+    { ar:"تخزين الملفات خارج webroot وفحصها", en:"Store outside webroot + scan",
+      why:"تخزين الملفات داخل مجلد الموقع مع أسماء أصلية قد يسمح بتنفيذها أو الوصول المباشر إليها.",
+      prompt:"تأكد أن الملفات المرفوعة تُخزَّن خارج webroot (أو في تخزين object منفصل)، بأسماء عشوائية مُعاد توليدها، وتُقدَّم عبر مسار محكوم لا رابط مباشر، مع فحص الملفات للبرمجيات الخبيثة (malware scan) إن أمكن." },
+  ]},
+  { ar:"الأسرار ومفاتيح الـ API", en:"Secrets & API keys", items:[
+    { ar:"إخفاء المفاتيح في .env لا في الكود أو git", en:"Keep secrets in .env, never in client/code/git",
+      why:"أي مفتاح في الكود أو في الواجهة الأمامية أو في مستودع git يصبح علنيًا ويُستغل خلال دقائق.",
+      prompt:"ابحث في مشروعي عن أي مفاتيح API أو كلمات مرور أو tokens مكتوبة مباشرة في الكود أو في الواجهة الأمامية (client-side). انقلها إلى متغيرات بيئة (.env / environment variables) على الخادم فقط، وتأكد أن .env مُدرج في .gitignore." },
+    { ar:"تدوير الأسرار وفحص تاريخ git", en:"Rotate secrets + scan git history",
+      why:"المفتاح الذي سبق أن دخل git يبقى في التاريخ حتى بعد حذفه من الملف.",
+      prompt:"افحص تاريخ git (git history) بحثًا عن أي أسرار مُسرّبة سابقًا باستخدام أداة مثل gitleaks، وإن وُجد شيء ساعدني في تدوير (rotate) هذه المفاتيح وإبطال القديمة، واقترح إضافة فحص أسرار تلقائي في pre-commit / CI." },
+  ]},
+  { ar:"أمان البيانات وقاعدة البيانات", en:"Data & database security", items:[
+    { ar:"تشفير البيانات أثناء النقل والتخزين", en:"Encryption in transit & at rest",
+      why:"البيانات الحساسة غير المشفّرة قابلة للقراءة فورًا عند أي تسرب أو اعتراض.",
+      prompt:"راجع البيانات الحساسة في مشروعي (معلومات شخصية، بيانات دفع، tokens) وتأكد من تشفيرها أثناء النقل (TLS) وتخفيزها/تشفيرها أثناء التخزين (encryption at rest)، وعدم تخزين ما لا نحتاجه فعلًا (data minimization)." },
+    { ar:"مستخدم قاعدة بيانات بأقل صلاحية", en:"Least-privilege DB user",
+      why:"استخدام مستخدم admin للتطبيق يعني أن أي ثغرة تمنح المخترق تحكمًا كاملًا بقاعدة البيانات.",
+      prompt:"تأكد أن التطبيق يتصل بقاعدة البيانات عبر مستخدم بأقل الصلاحيات اللازمة (least privilege) — لا يملك صلاحيات DROP/ALTER أو حساب الـ root — واقترح فصل صلاحيات القراءة عن الكتابة حيثما يناسب." },
+    { ar:"نسخ احتياطي مع اختبار الاستعادة", en:"Backups + tested restore",
+      why:"نسخة احتياطية لم تُختبر استعادتها قد تكون بلا قيمة وقت الكارثة أو هجوم الفدية.",
+      prompt:"راجع إستراتيجية النسخ الاحتياطي (backups) لقاعدة بياناتي: تأكد من وجود نسخ دورية تلقائية ومُشفّرة ومخزّنة في موقع منفصل، وساعدني في توثيق واختبار خطة الاستعادة (restore) للتأكد أنها تعمل فعلًا." },
+  ]},
+  { ar:"الشبكة وترويسات HTTP", en:"Network & HTTP headers", items:[
+    { ar:"HTTPS في كل مكان مع HSTS", en:"HTTPS everywhere + HSTS",
+      why:"بدون HTTPS تُقرأ البيانات وكلمات المرور أثناء النقل؛ وHSTS يمنع الرجوع إلى HTTP.",
+      prompt:"تأكد أن كل الموقع يعمل على HTTPS مع إعادة توجيه HTTP تلقائيًا، وأضف ترويسة HSTS. ابدأ بقيمة max-age صغيرة للتأكد أن كل شيء يعمل على TLS قبل رفعها، ولا تضف includeSubDomains/preload إلا بعد التأكد التام (لتجنب حجب مستخدمين)." },
+    { ar:"سياسة أمان المحتوى CSP", en:"Content-Security-Policy",
+      why:"CSP تحدّ من مصادر السكربتات وتقلّل بشكل كبير أثر ثغرات XSS.",
+      prompt:"أضف ترويسة Content-Security-Policy محكمة لمشروعي تحصر مصادر السكربتات والأنماط والصور في نطاقات موثوقة، وتمنع inline scripts قدر الإمكان، مع شرح كل توجيه (directive) وكيف أختبرها دون كسر الموقع." },
+    { ar:"ترويسات أمان أساسية", en:"Core security headers",
+      why:"ترويسات بسيطة تمنع هجمات التضمين (clickjacking) وتسريب البيانات بين المواقع.",
+      prompt:"أضف ترويسات الأمان التالية لكل الاستجابات: X-Content-Type-Options: nosniff، وX-Frame-Options أو frame-ancestors في CSP لمنع clickjacking، وReferrer-Policy مناسبة، وPermissions-Policy لتعطيل الصلاحيات غير المستخدمة. تحقق من عدم وجود ترويسات تكشف إصدارات الخادم." },
+    { ar:"تقوية الكوكيز وضبط CORS", en:"Hardened cookies + tight CORS",
+      why:"الكوكيز غير المحمية تُسرق عبر XSS، وCORS الفضفاض يسمح لمواقع أخرى بمهاجمة واجهتك.",
+      prompt:"تأكد أن كل الكوكيز الحساسة تحمل HttpOnly و Secure و SameSite (Lax أو Strict)، وراجع إعدادات CORS لحصر Access-Control-Allow-Origin في النطاقات الموثوقة فقط — بلا wildcard * مع credentials." },
+  ]},
+  { ar:"XSS وترميز المخرجات", en:"XSS & output encoding", items:[
+    { ar:"ترميز المخرجات والهروب التلقائي", en:"Output encoding / auto-escaping",
+      why:"عرض مدخلات المستخدم دون ترميز يسمح بحقن سكربت يسرق جلسات بقية المستخدمين.",
+      prompt:"راجع كل موضع نعرض فيه بيانات المستخدم في الصفحات وتأكد من ترميز المخرجات (output encoding) حسب السياق (HTML/attribute/JS/URL)، واستخدام الهروب التلقائي (auto-escaping) في قوالب العرض. أصلح أي إخراج غير مُرمَّز." },
+    { ar:"تجنّب المصارف الخطرة وتعقيم HTML", en:"Avoid dangerous sinks + sanitize HTML",
+      why:"innerHTML و eval و dangerouslySetInnerHTML منافذ مباشرة لثغرات XSS.",
+      prompt:"ابحث عن استخدامات innerHTML و document.write و eval و dangerouslySetInnerHTML في مشروعي واستبدلها بآمن (textContent أو ربط آمن)، وإن احتجنا عرض HTML منسّق من المستخدم فعقّمه بمكتبة موثوقة مثل DOMPurify." },
+  ]},
+  { ar:"الحماية من CSRF", en:"CSRF protection", items:[
+    { ar:"رموز CSRF للطلبات المُغيّرة للحالة", en:"CSRF tokens for state-changing requests",
+      why:"بدون حماية CSRF يمكن لموقع خبيث تنفيذ إجراءات باسم المستخدم المسجّل دون علمه.",
+      prompt:"تأكد أن كل الطلبات التي تغيّر الحالة (POST/PUT/DELETE) محمية ضد CSRF عبر رموز anti-CSRF tokens و/أو كوكيز SameSite، وأننا لا نعتمد على طلبات GET لإجراء تغييرات. طبّق ذلك على النماذج و APIs." },
+  ]},
+  { ar:"تحديد المعدل ومنع التخمين", en:"Rate limiting & brute-force", items:[
+    { ar:"تحديد معدل الطلبات على نقاط النهاية الحساسة", en:"Rate limiting on sensitive endpoints",
+      why:"بلا تحديد معدل يمكن تخمين كلمات المرور أو إغراق الـ API (DoS) بسهولة.",
+      prompt:"أضف تحديد معدل (rate limiting) على نقاط النهاية الحساسة خصوصًا تسجيل الدخول واستعادة كلمة المرور و APIs العامة، مع قيم مناسبة لكل IP/حساب وردود 429 واضحة، واقترح طبقة إضافية على مستوى البوابة/الـ proxy." },
+    { ar:"قفل الحساب ومكافحة التخمين", en:"Account lockout / brute-force defense",
+      why:"المحاولات اللانهائية لتسجيل الدخول تسمح بكسر كلمات المرور بالقوة الغاشمة.",
+      prompt:"أضف حماية ضد هجمات التخمين (brute-force) على تسجيل الدخول: تأخير تصاعدي أو قفل مؤقت بعد عدد محاولات فاشلة، وCAPTCHA عند الاشتباه، مع تسجيل المحاولات الفاشلة وتنبيه عند الأنماط المشبوهة دون كشف أي الحقلين كان خاطئًا." },
+  ]},
+  { ar:"الاعتماديات وسلسلة التوريد", en:"Dependencies & supply chain", items:[
+    { ar:"تدقيق وتثبيت وتحديث الحزم", en:"Audit, pin & update dependencies",
+      why:"حزمة بثغرة معروفة أو حزمة خبيثة واحدة تكفي لاختراق التطبيق كاملًا.",
+      prompt:"شغّل تدقيق الاعتماديات (npm audit / pip-audit / ما يناسب مشروعي) وأبلغني بالثغرات الحرجة والعالية، وتأكد من وجود ملف قفل (lockfile) لتثبيت الإصدارات، واقترح خطة تحديث آمنة وفحصًا دوريًا تلقائيًا في CI (مثل Dependabot)." },
+  ]},
+  { ar:"السجلات والمراقبة ومعالجة الأخطاء", en:"Logging, monitoring & error handling", items:[
+    { ar:"إخفاء آثار الأخطاء عن المستخدم مع سجلات ومراقبة", en:"No stack traces to users + logging & monitoring",
+      why:"عرض stack trace يكشف تفاصيل داخلية للمهاجم، وغياب السجلات يعني أنك لن تكتشف الاختراق.",
+      prompt:"تأكد أننا نعرض رسائل خطأ عامة للمستخدم (بلا stack traces أو تفاصيل داخلية) مع تعطيل وضع debug في الإنتاج، ونسجّل الأحداث الأمنية المهمة (تسجيل دخول فاشل، رفض صلاحية) بشكل منظّم دون تسجيل أسرار أو كلمات مرور، مع تنبيهات (alerts) على الأنماط المشبوهة." },
+  ]},
+  { ar:"نظافة النشر", en:"Deploy hygiene", items:[
+    { ar:"ضبط بيئة الإنتاج قبل الإطلاق", en:"Harden the production deploy",
+      why:"بيئة إنتاج عليها وضع debug أو بيانات افتراضية أو منافذ مفتوحة هي أسهل نقطة اختراق.",
+      prompt:"راجع إعداد النشر (deploy) قبل الإطلاق: عطّل debug mode، واحذف أي حسابات/كلمات مرور افتراضية ونقاط اختبار (test endpoints) ولوحات مكشوفة، وافصل بيئات dev/staging/prod بأسرار مختلفة، وتأكد من تحديث نظام التشغيل والخادم وإغلاق المنافذ غير اللازمة." },
+  ]},
+];
+
+/* ---- Build DOM ---- */
+const TOTAL = 27;
+let n = 0;
+const listEl = document.getElementById("list");
+const frag = document.createDocumentFragment();
+
+SECTIONS.forEach((sec, si) => {
+  const secEl = document.createElement("section");
+  secEl.className = "section";
+  const head = document.createElement("div");
+  head.className = "section-head";
+  const h2 = document.createElement("h2");
+  h2.textContent = sec.ar;
+  const en = document.createElement("span");
+  en.className = "en"; en.setAttribute("dir","ltr"); en.textContent = sec.en;
+  const tally = document.createElement("span");
+  tally.className = "tally"; tally.textContent = sec.items.length + (sec.items.length === 1 ? " بند" : " بنود");
+  head.append(h2, en, tally);
+  secEl.appendChild(head);
+
+  sec.items.forEach(it => {
+    n++;
+    const id = "chk-" + n;
+    const num = n;
+    const card = document.createElement("article");
+    card.className = "item";
+    card.id = "item-" + n;
+
+    const top = document.createElement("div");
+    top.className = "item-top";
+
+    const label = document.createElement("label");
+    label.className = "chk-label";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.id = id;
+    input.dataset.n = num;
+    input.setAttribute("aria-label", "تم: " + it.ar);
+
+    const numBadge = document.createElement("span");
+    numBadge.className = "num";
+    numBadge.textContent = String(num).padStart(2, "0");
+
+    const titles = document.createElement("span");
+    titles.className = "titles";
+    const arT = document.createElement("span");
+    arT.className = "ar"; arT.textContent = it.ar;
+    const enT = document.createElement("span");
+    enT.className = "en"; enT.textContent = it.en;
+    titles.append(arT, enT);
+
+    label.append(input, numBadge, titles);
+    top.appendChild(label);
+    card.appendChild(top);
+
+    const why = document.createElement("p");
+    why.className = "why"; why.textContent = it.why;
+    card.appendChild(why);
+
+    const pw = document.createElement("div");
+    pw.className = "prompt-wrap";
+    const ph = document.createElement("div");
+    ph.className = "prompt-head";
+    const phLabel = document.createElement("span");
+    phLabel.textContent = "الصقه في Claude";
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "copy-btn";
+    copyBtn.innerHTML = '<span aria-hidden="true">⧉</span> نسخ';
+    copyBtn.setAttribute("aria-label", "نسخ أمر Claude للبند " + num);
+    const pre = document.createElement("pre");
+    pre.className = "prompt";
+    pre.setAttribute("dir","auto");
+    pre.textContent = it.prompt;
+
+    copyBtn.addEventListener("click", () => copyPrompt(it.prompt, copyBtn));
+
+    ph.append(phLabel, copyBtn);
+    pw.append(ph, pre);
+    card.appendChild(pw);
+
+    input.addEventListener("change", () => {
+      card.classList.toggle("checked", input.checked);
+      save();
+      render();
+    });
+
+    secEl.appendChild(card);
+  });
+
+  frag.appendChild(secEl);
+});
+listEl.appendChild(frag);
+
+/* ---- Copy to clipboard (with fallback) ---- */
+function copyPrompt(text, btn){
+  const done = () => {
+    const prev = btn.innerHTML;
+    btn.classList.add("copied");
+    btn.innerHTML = '<span aria-hidden="true">✓</span> تم النسخ';
+    setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = prev; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    done();
+  }catch(e){ /* clipboard unavailable; the prompt text stays selectable on screen */ }
+}
+
+/* ---- Persistence (guarded) ---- */
+const KEY = "preLaunchSecurityKit.v1";
+const THEME_KEY = "preLaunchSecurityKit.theme";
+
+function save(){
+  try{
+    const checked = [];
+    document.querySelectorAll('#list input[type=checkbox]').forEach(cb => { if (cb.checked) checked.push(cb.dataset.n); });
+    localStorage.setItem(KEY, JSON.stringify(checked));
+  }catch(e){ /* storage blocked/full — state simply won't persist this session */ }
+}
+function load(){
+  let checked = [];
+  try{
+    const raw = localStorage.getItem(KEY);
+    if (raw) checked = JSON.parse(raw) || [];
+  }catch(e){ checked = []; }
+  const set = new Set(checked.map(String));
+  document.querySelectorAll('#list input[type=checkbox]').forEach(cb => {
+    if (set.has(String(cb.dataset.n))){
+      cb.checked = true;
+      cb.closest(".item").classList.add("checked");
+    }
+  });
+}
+
+/* ---- Progress render ---- */
+const pcDone = document.getElementById("pcDone");
+const pcWord = document.getElementById("pcWord");
+const barFill = document.getElementById("barFill");
+const barRole = document.getElementById("barRole");
+const doneMsg = document.getElementById("doneMsg");
+
+function render(){
+  let done = 0;
+  document.querySelectorAll('#list input[type=checkbox]').forEach(cb => { if (cb.checked) done++; });
+  pcDone.textContent = done;
+  const pct = Math.round((done / TOTAL) * 100);
+  barFill.style.width = pct + "%";
+  barRole.setAttribute("aria-valuenow", String(done));
+  pcWord.textContent = done === TOTAL ? "اكتمل!" : "فحص مكتمل";
+  doneMsg.classList.toggle("show", done === TOTAL);
+}
+
+/* ---- Reset ---- */
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll('#list input[type=checkbox]').forEach(cb => {
+    cb.checked = false;
+    cb.closest(".item").classList.remove("checked");
+  });
+  save();
+  render();
+});
+
+/* ---- Theme toggle ---- */
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeToggle");
+function applyTheme(t){
+  if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+  else root.removeAttribute("data-theme");
+}
+try{ const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); }catch(e){}
+themeBtn.addEventListener("click", () => {
+  const isDark = root.getAttribute("data-theme") === "dark" ||
+    (!root.hasAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  applyTheme(next);
+  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+});
+
+/* ---- Init ---- */
+load();
+render();
+</script>
+</body>
+</html>
