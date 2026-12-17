@@ -8,6 +8,7 @@ Static, self-contained HTML for the Atelier Dhawi (أتيليه ضاوي) luxury
 | `landing.html` | Brand landing page |
 | `app.html` | Mobile app UI mockup (3 phone screens) |
 | `security-kit.html` | Pre-launch security checklist (27 checks) |
+| `hero3d.html` | 3D particle hero (Three.js) — Arabic wordmark «ضاوي» in gold dust |
 
 ## Preview
 - Serve the folder: `python3 -m http.server -d dhawi-web 8000` (images are relative to `img/`; keep it beside the HTML).
